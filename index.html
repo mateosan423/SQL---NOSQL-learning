@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL y NoSQL para niños: bases de datos explicadas con dibujos</title>
+<meta name="description" content="Qué es una base de datos, qué es SQL y qué es NoSQL, explicado para niños de 9 años con dibujos, un laboratorio para escribir SQL y ejercicios.">
+<meta name="theme-color" content="#ffd76a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
+<!-- Open Graph: cómo se ve el enlace al compartirlo -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="🗄️ SQL y NoSQL explicados para niños">
+<meta property="og:description" content="Las bases de datos explicadas con dibujos, un laboratorio de SQL y ejercicios que un niño de 9 años puede entender.">
+<meta property="og:url" content="https://mateosan423.github.io/SQL---NOSQL-learning/">
+<script>
+  // Aplica el tema guardado antes de pintar la página (evita un parpadeo)
+  try { const t = localStorage.getItem('tema'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch(e){}
+</script>
+<style>
+  :root{
+    --bg:#fff9ef; --ink:#2b2340; --soft:#6b6385; --card:#ffffff;
+    --verde:#3fbf7f; --amarillo:#ffc53d; --rojo:#ff6b6b; --azul:#4d8af0; --morado:#9b6bff;
+    --sombra:0 4px 0 rgba(43,35,64,.15);
+    --borde:#2b2340; --linea:#e3d7bf; --escena:#f4f0ff; --ejemplo:#fff7e0;
+    --p-verde:#d8f5e6; --p-amarillo:#fff1c7; --p-rojo:#ffe0e0; --p-morado:#e4dcff; --p-azul:#dbe9ff;
+    --cab1:#ffd76a; --cab2:#ff9f6b; --nombre:#2b2340;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1726; --ink:#f3eefc; --soft:#b3aac8; --card:#262036;
+      --sombra:0 4px 0 rgba(0,0,0,.45);
+      --borde:#8f84b0; --linea:#3d3552; --escena:#322a47; --ejemplo:#3a3222;
+      --p-verde:#1f4434; --p-amarillo:#4a3d16; --p-rojo:#4d2626; --p-morado:#3a2f5e; --p-azul:#22365a;
+      --cab1:#7a5a12; --cab2:#8a3f22; --nombre:#120f1b;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1726; --ink:#f3eefc; --soft:#b3aac8; --card:#262036;
+    --sombra:0 4px 0 rgba(0,0,0,.45);
+    --borde:#8f84b0; --linea:#3d3552; --escena:#322a47; --ejemplo:#3a3222;
+    --p-verde:#1f4434; --p-amarillo:#4a3d16; --p-rojo:#4d2626; --p-morado:#3a2f5e; --p-azul:#22365a;
+    --cab1:#7a5a12; --cab2:#8a3f22; --nombre:#120f1b;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:var(--azul)}
+  header{position:relative;background:linear-gradient(135deg,var(--cab1),var(--cab2));padding:40px 20px 30px;text-align:center;border-bottom:4px solid var(--borde)}
+  header h1{margin:0;font-size:clamp(28px,5vw,48px)}
+  header p{margin:10px auto 0;max-width:720px;font-size:18px}
+  main{max-width:1150px;margin:0 auto;padding:20px}
+  h2{font-size:30px;margin:44px 0 6px}
+  h3{font-size:22px;margin:28px 0 4px}
+  .sub{color:var(--soft);margin:0 0 16px}
+  .caja{background:var(--card);border:3px solid var(--borde);border-radius:20px;padding:20px;box-shadow:var(--sombra);margin:16px 0}
+  .caja > h3:first-child{margin-top:0}
+  svg text{font-family:inherit}
+  svg text:not([fill]){fill:var(--ink)}
+  svg [stroke="#2b2340"]{stroke:var(--borde)}
+  svg [fill="#2b2340"]{fill:var(--borde)}
+  svg [fill="#fff"]{fill:var(--card)}
+  svg [fill="#d8f5e6"]{fill:var(--p-verde)}
+  svg [fill="#fff1c7"]{fill:var(--p-amarillo)}
+  svg [fill="#e4dcff"]{fill:var(--p-morado)}
+  svg [fill="#dbe9ff"]{fill:var(--p-azul)}
+  svg [fill="#ffe0e0"]{fill:var(--p-rojo)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) svg [fill="#2b8a5a"]{fill:#5fd99a}
+    :root:not([data-theme="light"]) svg [fill="#7a4be0"]{fill:#b59bff}
+    :root:not([data-theme="light"]) svg [fill="#c2410c"]{fill:#ffa36b}
+  }
+  :root[data-theme="dark"] svg [fill="#2b8a5a"]{fill:#5fd99a}
+  :root[data-theme="dark"] svg [fill="#7a4be0"]{fill:#b59bff}
+  :root[data-theme="dark"] svg [fill="#c2410c"]{fill:#ffa36b}
+  .leyenda{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+  .pill{border:2px solid var(--borde);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--card)}
+  .p-verde{background:var(--p-verde)}.p-amarillo{background:var(--p-amarillo)}.p-rojo{background:var(--p-rojo)}
+  nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px dashed var(--linea);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  nav.indice a{text-decoration:none;color:var(--ink);font-size:14px;border:2px solid var(--borde);border-radius:999px;padding:2px 10px;background:var(--card)}
+  #buscar{flex:1;min-width:200px;font:inherit;font-size:16px;padding:8px 14px;border:3px solid var(--borde);border-radius:999px;background:var(--card);color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .cmd{background:var(--card);border:3px solid var(--borde);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:8px}
+  .cmd .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cmd .nombre{font-family:Consolas,"Courier New",monospace;font-weight:bold;font-size:18px;background:var(--nombre);color:#fff;padding:2px 10px;border-radius:8px}
+  .nivel{font-size:12px;border:2px solid var(--borde);border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .escena{font-size:30px;text-align:center;background:var(--escena);border-radius:12px;padding:8px 4px;letter-spacing:2px}
+  .que{margin:0;font-size:15px}
+  .ejemplo{margin:0;font-size:14px;background:var(--ejemplo);border-left:5px solid var(--amarillo);padding:6px 10px;border-radius:6px}
+  code.term{display:block;font-family:Consolas,"Courier New",monospace;font-size:13px;background:#1e1a2e;color:#9ff5c1;padding:6px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+  .probar{align-self:flex-start;font:inherit;font-size:14px;font-weight:bold;color:#2b2340;background:var(--verde);border:2px solid var(--borde);border-radius:10px;padding:3px 12px;cursor:pointer;box-shadow:var(--sombra)}
+  .zona-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .zona-tabs button{font:inherit;color:var(--ink);border:3px solid var(--borde);border-radius:12px;padding:6px 12px;background:var(--card);cursor:pointer;box-shadow:var(--sombra)}
+  .zona-tabs button.on{background:var(--amarillo);color:#2b2340}
+  #pasoTxt{font-size:17px;min-height:52px;margin-bottom:8px}
+  section{scroll-margin-top:110px}
+  h2[id]{scroll-margin-top:90px}
+  .oculto{display:none!important}
+  footer{text-align:center;color:var(--soft);padding:30px 20px 50px;font-size:14px}
+  .cuento{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cuento div{background:var(--card);border:2px solid var(--borde);border-radius:14px;padding:10px;text-align:center}
+  .cuento .big{font-size:40px}
+  .cuento small{color:var(--soft)}
+  .familias{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .familias .caja{margin:0;text-align:center}
+  .familias .big{font-size:56px;line-height:1.1}
+
+  /* Tablas de datos (las de SQL) */
+  .tabla-env{overflow-x:auto;margin:8px 0}
+  table.tabla{border-collapse:collapse;font-family:Consolas,"Courier New",monospace;font-size:14px;background:var(--card)}
+  table.tabla th,table.tabla td{border:2px solid var(--borde);padding:4px 10px;text-align:left;white-space:nowrap}
+  table.tabla th{background:var(--p-amarillo)}
+  table.tabla td.nulo{color:var(--soft);font-style:italic}
+  .tabla-nombre{font-weight:bold;margin:12px 0 0}
+  .lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+  .lado h4{margin:0 0 6px;font-size:18px}
+  table.comparar{width:100%;border-collapse:collapse;font-size:15px}
+  table.comparar th,table.comparar td{border:2px solid var(--borde);padding:8px 10px;vertical-align:top;text-align:left}
+  table.comparar thead th{font-size:18px}
+  table.comparar thead th:nth-child(2){background:var(--p-azul)}
+  table.comparar thead th:nth-child(3){background:var(--p-verde)}
+  table.comparar tbody th{background:var(--escena);width:18%}
+  @media (max-width:640px){
+    table.comparar,table.comparar tbody,table.comparar tr,table.comparar td,table.comparar th{display:block;width:100%}
+    table.comparar thead{display:none}
+    table.comparar tr{margin-bottom:10px}
+    table.comparar td::before{content:attr(data-col);font-weight:bold;display:block}
+  }
+
+  /* Laboratorio */
+  .lab-terminal{background:#1e1a2e;border:3px solid var(--borde);border-radius:12px;padding:8px 12px}
+  .lab-terminal:focus-within{outline:3px solid var(--azul);outline-offset:2px}
+  .lab-terminal textarea{width:100%;min-height:74px;resize:vertical;font-family:Consolas,"Courier New",monospace;font-size:16px;background:transparent;border:0;color:#9ff5c1;outline:none;line-height:1.4}
+  .lab-terminal textarea::placeholder{color:#7d7896}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{font-family:Consolas,"Courier New",monospace;font-size:13px;color:var(--ink);background:var(--escena);border:2px solid var(--borde);border-radius:999px;padding:2px 10px;cursor:pointer}
+  .chip:focus-visible,.probar:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+  .lab-msg{margin:10px 0 0;padding:8px 12px;border:3px solid var(--borde);border-radius:12px;background:var(--p-azul)}
+  .lab-msg.mal{background:var(--p-rojo)}
+  details.ver-tablas{margin-top:12px}
+  details.ver-tablas summary{cursor:pointer;font-weight:bold}
+
+  /* Botones flotantes: modo oscuro y volver arriba */
+  .boton-redondo{font:inherit;font-size:22px;width:48px;height:48px;border-radius:50%;border:3px solid var(--borde);background:var(--card);color:var(--ink);box-shadow:var(--sombra);cursor:pointer;display:grid;place-items:center;padding:0}
+  .boton-redondo:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+  #tema{position:absolute;top:14px;right:14px}
+  #arriba{position:fixed;right:18px;bottom:18px;z-index:10;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+  #arriba.visible{opacity:1;pointer-events:auto;transform:none}
+  @media (prefers-reduced-motion: reduce){#arriba{transition:none}}
+
+  /* Ejercicios para practicar */
+  .ej-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .ej-pregunta{font-size:19px;margin:14px 0 8px}
+  .ej-ayuda{color:var(--soft);margin:0 0 10px;font-size:15px}
+  .ej-pregunta code,.ej-feedback p code,.que code,.sub code{font-family:Consolas,"Courier New",monospace;background:var(--escena);padding:1px 6px;border-radius:6px}
+  .ej-ops{display:grid;gap:10px}
+  .ej-op,.ficha{font-family:Consolas,"Courier New",monospace;font-size:16px;text-align:left;background:#1e1a2e;color:#9ff5c1;border:3px solid var(--borde);border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:var(--sombra);word-break:break-word}
+  .ej-op.texto{font-family:inherit;background:var(--card);color:var(--ink)}
+  .ej-op:disabled,.ficha:disabled{cursor:default}
+  .ej-op.bien{outline:4px solid var(--verde);outline-offset:2px}
+  .ej-op.mal{outline:4px solid var(--rojo);outline-offset:2px}
+  .ej-terminal{display:flex;align-items:center;gap:8px;background:#1e1a2e;border:3px solid var(--borde);border-radius:12px;padding:8px 14px;cursor:text}
+  .ej-terminal span{font-family:Consolas,"Courier New",monospace;color:#9ff5c1;font-size:16px}
+  .ej-terminal input{flex:1;min-width:0;font-family:Consolas,"Courier New",monospace;font-size:16px;background:transparent;border:0;color:#9ff5c1;outline:none;padding:4px 0}
+  .ej-terminal input::placeholder{color:#7d7896}
+  .ej-terminal:focus-within{outline:3px solid var(--azul);outline-offset:2px}
+  .ej-elegidos{min-height:62px;margin:0 0 12px;padding:8px 8px 8px 40px;border:3px dashed var(--linea);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+  .ej-elegidos:empty{padding-left:14px;justify-content:center}
+  .ej-elegidos:empty::before{content:attr(data-vacio);color:var(--soft)}
+  .ej-elegidos li{padding-left:4px}
+  .ej-fichas{display:flex;flex-wrap:wrap;gap:8px}
+  .ej-botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .ej-boton{font:inherit;font-size:16px;font-weight:bold;color:#2b2340;background:var(--amarillo);border:3px solid var(--borde);border-radius:12px;padding:8px 16px;cursor:pointer;box-shadow:var(--sombra)}
+  .ej-boton.sec{background:var(--card);color:var(--ink)}
+  .ej-boton:disabled{opacity:.5;cursor:default}
+  .ej-op:focus-visible,.ficha:focus-visible,.ej-boton:focus-visible,.zona-tabs button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+  .ej-feedback{margin-top:14px;padding:12px 14px;border:3px solid var(--borde);border-radius:12px}
+  .ej-feedback.bien{background:var(--p-verde)}
+  .ej-feedback.mal{background:var(--p-rojo)}
+  .ej-feedback.info{background:var(--p-azul)}
+  .ej-feedback p{margin:8px 0 0}
+  .ej-feedback code.term{margin-top:8px}
+  .ej-final{text-align:center;font-size:19px}
+  .ej-final .big{font-size:60px;line-height:1.2}
+  .ej-final .ej-botones{justify-content:center}
+  .solo-lector{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* Estilos para imprimir (para el salón de clases) */
+  @media print{
+    :root,:root[data-theme="dark"]{
+      --bg:#fff; --ink:#000; --soft:#444; --card:#fff; --sombra:none; --borde:#000;
+      --escena:#fff; --ejemplo:#fff; --linea:#999; --nombre:#000;
+      --p-verde:#fff; --p-amarillo:#fff; --p-rojo:#fff; --p-morado:#fff; --p-azul:#fff;
+      --cab1:#fff; --cab2:#fff; color-scheme:light;
+    }
+    body{font-size:12pt}
+    header{padding:10px 0;border-bottom:2px solid #000}
+    main{max-width:none;padding:0}
+    nav.indice,#tema,#arriba,.probar,.solo-pantalla{display:none!important}
+    .caja,.cmd{box-shadow:none;border-width:2px;break-inside:avoid}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    section{break-before:page}
+    h2{margin-top:10px}
+    code.term{background:#fff;color:#000;border:1px solid #000}
+    .cmd .nombre{color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    footer a::after{content:" (" attr(href) ")"}
+  }
+</style>
+</head>
+<body>
+
+<header id="inicio">
+  <button id="tema" class="boton-redondo" type="button" aria-label="Cambiar a modo oscuro" title="Modo oscuro / claro">🌙</button>
+  <h1>🗄️ SQL y NoSQL explicados para niños</h1>
+  <p>Qué es una base de datos, cómo se le hacen preguntas y por qué hay dos grandes familias. Con dibujos, un laboratorio para escribir SQL de verdad y juegos. ¡Si tienes 9 años (o 99), esto es para ti!</p>
+</header>
+
+<main>
+
+<nav class="indice solo-pantalla" aria-label="Partes de la página">
+  <a href="#bd">🏠 Base de datos</a>
+  <a href="#sql">📋 SQL</a>
+  <a href="#laboratorio">🧪 Laboratorio</a>
+  <a href="#nosql">🎒 NoSQL</a>
+  <a href="#comparar">⚖️ ¿Cuál uso?</a>
+  <a href="#practica">🎮 Practicar</a>
+  <a href="#comandos">📚 Comandos</a>
+</nav>
+
+<!-- ================= BASE DE DATOS ================= -->
+<h2 id="bd">🏠 Primero: ¿qué es una base de datos?</h2>
+<p class="sub">Una base de datos es como una <b>caja gigante y ordenada donde las apps guardan cosas</b> para encontrarlas rapidísimo después. Casi todo lo que usas tiene una:</p>
+<div class="cuento">
+  <div><div class="big">🎮</div>Tu videojuego guarda tu nivel, tus monedas y tus skins.</div>
+  <div><div class="big">📺</div>YouTube guarda qué videos viste y cuáles te gustaron.</div>
+  <div><div class="big">🏫</div>Tu colegio guarda tus notas y tu número de lista.</div>
+  <div><div class="big">🛒</div>La tienda guarda cuántos juguetes le quedan en bodega.</div>
+</div>
+<p class="sub" style="margin-top:18px">Hay dos grandes familias de bases de datos:</p>
+<div class="familias">
+  <div class="caja" style="background:var(--p-azul)">
+    <div class="big">📋</div>
+    <h3 style="margin:6px 0">SQL</h3>
+    <p style="margin:0">Todo se guarda en <b>tablas</b> ordenadas, como un cuaderno con columnas. Todas las filas tienen las mismas casillas.</p>
+  </div>
+  <div class="caja" style="background:var(--p-verde)">
+    <div class="big">🎒</div>
+    <h3 style="margin:6px 0">NoSQL</h3>
+    <p style="margin:0">Cada cosa se guarda <b>a su manera</b>: fichas, casilleros, mapas de amigos... No hace falta que todo tenga la misma forma.</p>
+  </div>
+</div>
+
+<!-- ================= SQL ================= -->
+<h2 id="sql">📋 SQL: el cuaderno de tablas</h2>
+<p class="sub">SQL (se dice «ese-cu-ele» o, en inglés, «síquel») es un <b>idioma para hablarle a las bases de datos de tablas</b>. Le haces una pregunta en un inglés muy simple y te responde con una tabla.</p>
+
+<div class="caja">
+  <h3>Una tabla tiene filas y columnas</h3>
+  <p class="sub">Imagina el cuaderno donde anotas las mascotas de tus amigos:</p>
+  <svg viewBox="0 0 1000 300" width="100%" role="img" aria-label="Dibujo de una tabla: cada fila es una mascota y cada columna es un dato, como la edad">
+    <text x="250" y="38" font-size="20" font-weight="bold">🐾 tabla: mascotas</text>
+    <text x="625" y="38" font-size="16" text-anchor="middle" font-weight="bold" fill="#c2410c">una COLUMNA = un dato ⬇️</text>
+    <text x="120" y="175" font-size="80" text-anchor="middle">📒</text>
+    <!-- encabezado -->
+    <rect x="250" y="55" width="420" height="40" fill="#fff1c7" stroke="#2b2340" stroke-width="3"/>
+    <g font-size="17" font-weight="bold">
+      <text x="270" y="82">id</text><text x="335" y="82">nombre</text><text x="475" y="82">animal</text><text x="595" y="82">edad</text>
+    </g>
+    <!-- filas -->
+    <rect x="250" y="95" width="420" height="120" fill="#fff" stroke="#2b2340" stroke-width="3"/>
+    <rect x="250" y="135" width="420" height="40" fill="#d8f5e6" stroke="#2b2340" stroke-width="3"/>
+    <line x1="250" y1="135" x2="670" y2="135" stroke="#2b2340" stroke-width="2"/>
+    <line x1="250" y1="175" x2="670" y2="175" stroke="#2b2340" stroke-width="2"/>
+    <line x1="320" y1="55" x2="320" y2="215" stroke="#2b2340" stroke-width="2"/>
+    <line x1="460" y1="55" x2="460" y2="215" stroke="#2b2340" stroke-width="2"/>
+    <line x1="580" y1="55" x2="580" y2="215" stroke="#2b2340" stroke-width="2"/>
+    <g font-size="17" font-family="Consolas, monospace">
+      <text x="278" y="122">1</text><text x="335" y="122">Firulais</text><text x="475" y="122">perro</text><text x="610" y="122">3</text>
+      <text x="278" y="162">2</text><text x="335" y="162">Michi</text><text x="475" y="162">gato</text><text x="610" y="162">5</text>
+      <text x="278" y="202">3</text><text x="335" y="202">Nemo</text><text x="475" y="202">pez</text><text x="610" y="202">1</text>
+    </g>
+    <rect x="583" y="48" width="84" height="174" rx="8" fill="none" stroke="#ff9f6b" stroke-width="4" stroke-dasharray="8 5"/>
+    <text x="690" y="162" font-size="16" font-weight="bold" fill="#2b8a5a">⬅️ una FILA = una mascota</text>
+    <text x="500" y="258" font-size="16" text-anchor="middle">Cada casilla guarda un solo dato.</text>
+    <text x="500" y="282" font-size="16" text-anchor="middle">¡Todas las filas tienen las mismas columnas!</text>
+  </svg>
+</div>
+
+<div class="caja">
+  <h3>🔗 Las tablas se dan la mano</h3>
+  <p class="sub">En vez de escribir todo en una sola tabla, SQL usa varias tablas y las <b>conecta con números</b>. Así no repites cosas.</p>
+  <svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="Dos tablas, mascotas y duenos, conectadas: la columna dueno_id de cada mascota apunta al id de su dueño">
+    <text x="80" y="38" font-size="20" font-weight="bold">🐾 mascotas</text>
+    <text x="600" y="38" font-size="20" font-weight="bold">🧑 duenos</text>
+    <!-- tabla mascotas -->
+    <rect x="80" y="50" width="320" height="40" fill="#fff1c7" stroke="#2b2340" stroke-width="3"/>
+    <rect x="80" y="90" width="320" height="160" fill="#fff" stroke="#2b2340" stroke-width="3"/>
+    <line x1="260" y1="50" x2="260" y2="250" stroke="#2b2340" stroke-width="2"/>
+    <line x1="80" y1="130" x2="400" y2="130" stroke="#2b2340" stroke-width="2"/>
+    <line x1="80" y1="170" x2="400" y2="170" stroke="#2b2340" stroke-width="2"/>
+    <line x1="80" y1="210" x2="400" y2="210" stroke="#2b2340" stroke-width="2"/>
+    <text x="95" y="77" font-size="17" font-weight="bold">nombre</text><text x="275" y="77" font-size="17" font-weight="bold">dueno_id 🔗</text>
+    <g font-size="17" font-family="Consolas, monospace">
+      <text x="95" y="117">Firulais</text><text x="320" y="117">1</text>
+      <text x="95" y="157">Michi</text><text x="320" y="157">2</text>
+      <text x="95" y="197">Nemo</text><text x="320" y="197">3</text>
+      <text x="95" y="237">Bolita</text><text x="320" y="237">1</text>
+    </g>
+    <!-- tabla duenos -->
+    <rect x="600" y="50" width="300" height="40" fill="#dbe9ff" stroke="#2b2340" stroke-width="3"/>
+    <rect x="600" y="90" width="300" height="120" fill="#fff" stroke="#2b2340" stroke-width="3"/>
+    <line x1="700" y1="50" x2="700" y2="210" stroke="#2b2340" stroke-width="2"/>
+    <line x1="600" y1="130" x2="900" y2="130" stroke="#2b2340" stroke-width="2"/>
+    <line x1="600" y1="170" x2="900" y2="170" stroke="#2b2340" stroke-width="2"/>
+    <text x="615" y="77" font-size="17" font-weight="bold">id 🔑</text><text x="715" y="77" font-size="17" font-weight="bold">nombre</text>
+    <g font-size="17" font-family="Consolas, monospace">
+      <text x="640" y="117">1</text><text x="715" y="117">Ana</text>
+      <text x="640" y="157">2</text><text x="715" y="157">Luis</text>
+      <text x="640" y="197">3</text><text x="715" y="197">Sofía</text>
+    </g>
+    <!-- conexiones -->
+    <g fill="none" stroke-width="3">
+      <path d="M345,111 C480,111 480,111 630,111" stroke="#3fbf7f"/>
+      <path d="M345,231 C500,231 480,115 630,113" stroke="#3fbf7f"/>
+      <path d="M345,151 C480,151 480,151 630,151" stroke="#9b6bff"/>
+      <path d="M345,191 C480,191 480,191 630,191" stroke="#4d8af0"/>
+    </g>
+    <text x="500" y="290" font-size="16" text-anchor="middle"><tspan font-weight="bold">id 🔑 es la LLAVE PRIMARIA:</tspan> un número único para cada dueño.</text>
+    <text x="500" y="315" font-size="16" text-anchor="middle"><tspan font-weight="bold">dueno_id 🔗 es una LLAVE FORÁNEA:</tspan> apunta al id de otra tabla.</text>
+  </svg>
+  <p class="sub" style="margin:0">Firulais y Bolita tienen el número <b>1</b>, así que los dos son de <b>Ana</b>. Si Ana se cambia de nombre, solo hay que corregirlo en un lugar.</p>
+</div>
+
+<div class="caja solo-pantalla">
+  <h3>▶️ Mira cómo SQL responde una pregunta</h3>
+  <p class="sub">Pregunta: <i>«¿Cómo se llaman los gatos y qué edad tienen, del más joven al más viejo?»</i> Toca cada paso:</p>
+  <div class="zona-tabs" id="pasos"></div>
+  <p id="pasoTxt"></p>
+  <code class="term" id="pasoCmd"></code>
+  <div id="pasoTabla"></div>
+</div>
+
+<!-- ================= LABORATORIO ================= -->
+<div class="caja solo-pantalla" id="laboratorio">
+  <h3>🧪 Laboratorio: escribe tu propio SQL</h3>
+  <p class="sub">Aquí hay dos tablas de verdad: <code>mascotas</code> y <code>duenos</code>. Escribe una orden y aprieta <b>▶️ Ejecutar</b> (o Enter). Si rompes algo, aprieta <b>🔄</b> y todo vuelve a como estaba. ¡No pasa nada!</p>
+  <div class="lab-terminal">
+    <label for="labSql" class="solo-lector">Escribe una orden de SQL</label>
+    <textarea id="labSql" spellcheck="false" autocomplete="off" placeholder="SELECT * FROM mascotas;"></textarea>
+  </div>
+  <div class="ej-botones" style="margin-top:10px">
+    <button class="ej-boton" type="button" id="labCorrer">▶️ Ejecutar</button>
+    <button class="ej-boton sec" type="button" id="labReset">🔄 Volver a empezar</button>
+  </div>
+  <p class="sub" style="margin:12px 0 0">Ideas para probar:</p>
+  <div class="chips" id="labIdeas"></div>
+  <div id="labRes"></div>
+  <details class="ver-tablas" id="labTablasDet">
+    <summary>👀 Ver cómo están las tablas ahora</summary>
+    <div id="labTablas"></div>
+  </details>
+</div>
+
+<!-- ================= NOSQL ================= -->
+<h2 id="nosql">🎒 NoSQL: cada cosa a su manera</h2>
+<p class="sub">NoSQL quiere decir <b>«no solo SQL»</b>. Son bases de datos que <b>no usan tablas fijas</b>. Hay 4 tipos principales, y cada uno es bueno para algo distinto:</p>
+<div class="cuento">
+  <div style="background:var(--p-verde)"><div class="big">📄</div><b>Documentos</b><br>Fichas que guardan todo lo de una cosa adentro, ¡hasta listas!<br><small>Ej: MongoDB, Firebase</small></div>
+  <div style="background:var(--p-amarillo)"><div class="big">🔑</div><b>Clave-valor</b><br>Casilleros: cada uno tiene un nombre y adentro una cosa. ¡Rapidísimo!<br><small>Ej: Redis</small></div>
+  <div style="background:var(--p-morado)"><div class="big">🕸️</div><b>Grafos</b><br>Puntos unidos con hilos, como un mapa de quién es amigo de quién.<br><small>Ej: Neo4j</small></div>
+  <div style="background:var(--p-azul)"><div class="big">📊</div><b>Columnas</b><br>Para montañas gigantes de datos repartidos en muchas computadoras.<br><small>Ej: Cassandra</small></div>
+</div>
+
+<div class="caja">
+  <h3>🐶 La misma mascota, guardada de dos formas</h3>
+  <p class="sub">Toby tiene dos juguetes: una pelota y un hueso. Mira cómo lo guarda cada familia:</p>
+  <div class="lado">
+    <div>
+      <h4>📋 En SQL: dos tablas</h4>
+      <p class="tabla-nombre">mascotas</p>
+      <div class="tabla-env"><table class="tabla"><thead><tr><th>id</th><th>nombre</th><th>animal</th></tr></thead><tbody><tr><td>9</td><td>Toby</td><td>perro</td></tr></tbody></table></div>
+      <p class="tabla-nombre">juguetes</p>
+      <div class="tabla-env"><table class="tabla"><thead><tr><th>id</th><th>mascota_id 🔗</th><th>juguete</th></tr></thead><tbody><tr><td>1</td><td>9</td><td>pelota</td></tr><tr><td>2</td><td>9</td><td>hueso</td></tr></tbody></table></div>
+    </div>
+    <div>
+      <h4>📄 En NoSQL: una sola ficha</h4>
+      <code class="term">{
+  "nombre": "Toby",
+  "animal": "perro",
+  "juguetes": ["pelota", "hueso"],
+  "dueno": { "nombre": "Ana", "ciudad": "Bogotá" }
+}</code>
+      <p class="sub" style="margin-top:8px">Esto se llama <b>JSON</b>: llaves <code>{ }</code> para una ficha y corchetes <code>[ ]</code> para una lista.</p>
+    </div>
+  </div>
+  <p style="margin:6px 0 0">En SQL cada casilla guarda <b>un solo dato</b>, así que la lista de juguetes necesita su propia tabla. En un documento NoSQL la lista va <b>adentro de la misma ficha</b>. Y si mañana otra mascota tiene un campo nuevo (por ejemplo <code>"truco": "dar la pata"</code>), se lo pones solo a ella. En SQL tendrías que agregar esa columna a <b>todas</b>.</p>
+</div>
+
+<!-- ================= COMPARAR ================= -->
+<h2 id="comparar">⚖️ ¿SQL o NoSQL? ¿Cuál es mejor?</h2>
+<p class="sub">¡Ninguno es mejor! Son herramientas distintas, como un martillo 🔨 y un destornillador 🪛. Depende de lo que quieras construir.</p>
+<div class="caja">
+  <table class="comparar">
+    <thead><tr><th></th><th>📋 SQL</th><th>🎒 NoSQL</th></tr></thead>
+    <tbody>
+      <tr><th>Se parece a</th><td data-col="📋 SQL">🍱 Una lonchera con compartimentos: cada cosa en su lugar</td><td data-col="🎒 NoSQL">🎒 Una mochila: cabe de todo y de cualquier forma</td></tr>
+      <tr><th>Cómo guarda</th><td data-col="📋 SQL">Tablas con filas y columnas</td><td data-col="🎒 NoSQL">Documentos, casilleros, grafos o columnas</td></tr>
+      <tr><th>Forma</th><td data-col="📋 SQL">Fija: hay que decidir las columnas antes de empezar</td><td data-col="🎒 NoSQL">Flexible: cada cosa puede ser un poco distinta</td></tr>
+      <tr><th>Idioma</th><td data-col="📋 SQL">SQL, casi igual en todas</td><td data-col="🎒 NoSQL">Cada una tiene el suyo</td></tr>
+      <tr><th>Brilla cuando</th><td data-col="📋 SQL">Los datos están muy conectados y tienen que ser exactos (bancos, notas, inventarios)</td><td data-col="🎒 NoSQL">Hay muchísimos datos, cambian de forma o hay que ir súper rápido (chats, juegos, redes sociales)</td></tr>
+      <tr><th>Para crecer</th><td data-col="📋 SQL">Normalmente, una computadora más grande 💪</td><td data-col="🎒 NoSQL">Normalmente, más computadoras 🖥️🖥️🖥️</td></tr>
+      <tr><th>Ejemplos</th><td data-col="📋 SQL">MySQL, PostgreSQL, SQLite, SQL Server</td><td data-col="🎒 NoSQL">MongoDB, Redis, Firebase, Cassandra, Neo4j</td></tr>
+    </tbody>
+  </table>
+</div>
+<h3>🤔 ¿Cuál usarías?</h3>
+<div class="cuento">
+  <div><div class="big">🏦</div>El dinero de un banco<br><b>→ SQL</b><br><small>No se puede perder ni un peso.</small></div>
+  <div><div class="big">📚</div>Los libros prestados de la biblioteca<br><b>→ SQL</b><br><small>Libros y niños bien conectados.</small></div>
+  <div><div class="big">💬</div>Los mensajes de un chat<br><b>→ NoSQL 📄</b><br><small>Millones, con fotos, stickers o audios.</small></div>
+  <div><div class="big">🏆</div>Los puntajes en vivo de un juego<br><b>→ NoSQL 🔑</b><br><small>Tienen que cambiar al instante.</small></div>
+  <div><div class="big">👫</div>«Personas que quizás conozcas»<br><b>→ NoSQL 🕸️</b><br><small>Amigos de amigos de amigos.</small></div>
+</div>
+<p class="sub" style="margin-top:12px">Dato curioso: muchas apps grandes usan <b>las dos al mismo tiempo</b>, cada una para lo que hace mejor. 😉</p>
+
+<!-- ================= PRÁCTICA ================= -->
+<div class="solo-pantalla" id="practica">
+  <h2>🎮 ¡A practicar!</h2>
+  <p class="sub">Pon a prueba lo que aprendiste. Elige qué tan difícil lo quieres y gana estrellas ⭐:</p>
+  <div class="zona-tabs" id="nivelesEj" role="group" aria-label="Dificultad"></div>
+  <div class="caja" id="ejercicio"></div>
+  <p class="solo-lector" id="ejAnuncio" aria-live="polite"></p>
+</div>
+
+<!-- ================= COMANDOS ================= -->
+<h2 id="comandos">📚 Los comandos, uno por uno</h2>
+<div class="caja">
+  <h3>📖 Cómo leer cada tarjeta</h3>
+  <div class="leyenda">
+    <span class="pill p-verde">🟢 Lo usarás mucho</span>
+    <span class="pill p-amarillo">🟡 A veces</span>
+    <span class="pill p-rojo">🔴 Para expertos</span>
+  </div>
+  <p class="sub" style="margin:0">Cada tarjeta tiene: un dibujo 🎨, qué hace en palabras fáciles, un ejemplo de la vida real 🍪 y cómo se escribe 💻. Las que tienen el botón <b>▶️ Probar</b> las puedes correr en el laboratorio.</p>
+</div>
+
+<nav class="indice" id="indice">
+  <input id="buscar" type="search" aria-label="Buscar un comando" placeholder="🔎 Busca un comando (ej: WHERE, contar, borrar, MongoDB...)">
+</nav>
+<p class="sub oculto" id="sinResultados">🤷 No encontré ningún comando con esa palabra. Prueba con otra.</p>
+
+<div id="secciones"></div>
+
+</main>
+
+<footer>
+  Los ejemplos son simplificados para aprender. Para seguir aprendiendo (en inglés):
+  <a href="https://www.postgresql.org/docs/current/tutorial-sql.html">PostgreSQL</a> ·
+  <a href="https://www.mongodb.com/docs/manual/crud/">MongoDB</a> ·
+  <a href="https://redis.io/docs/latest/develop/">Redis</a> ·
+  <a href="https://neo4j.com/docs/getting-started/">Neo4j</a>.<br>
+  El laboratorio es un SQL de juguete que vive en tu navegador: entiende lo más común, pero no todo lo que sabe una base de datos real.
+</footer>
+
+<button id="arriba" class="boton-redondo" type="button" aria-label="Volver arriba" title="Volver arriba">⬆️</button>
+
+<script>
+// ===== Modo oscuro / claro =====
+const raiz = document.documentElement;
+const botonTema = document.getElementById('tema');
+const oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
+function guardarTema(t){ try { localStorage.setItem('tema', t); } catch(e){} }
+function esOscuro(){ const t = raiz.dataset.theme; return t ? t === 'dark' : oscuroSistema.matches; }
+function pintarBotonTema(){
+  const osc = esOscuro();
+  botonTema.textContent = osc ? '☀️' : '🌙';
+  botonTema.setAttribute('aria-label', osc ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+}
+pintarBotonTema();
+botonTema.addEventListener('click', () => {
+  const nuevo = esOscuro() ? 'light' : 'dark';
+  raiz.dataset.theme = nuevo; guardarTema(nuevo); pintarBotonTema();
+});
+oscuroSistema.addEventListener('change', pintarBotonTema);
+
+// ===== Botón volver arriba =====
+const botonArriba = document.getElementById('arriba');
+window.addEventListener('scroll', () => { botonArriba.classList.toggle('visible', window.scrollY > 600); }, {passive:true});
+botonArriba.addEventListener('click', () => {
+  const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0, behavior: suave ? 'smooth' : 'auto'});
+});
+</script>
+
+<script>
+// =====================================================================
+//  SQL DE JUGUETE: un motor pequeñito que vive en el navegador.
+//  Entiende SELECT (con WHERE, JOIN, GROUP BY, HAVING, ORDER BY, LIMIT),
+//  INSERT, UPDATE, DELETE, CREATE/ALTER/DROP TABLE y BEGIN/COMMIT/ROLLBACK.
+// =====================================================================
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Compara sin importar mayúsculas ni tildes: 'Hámster' = 'hamster'
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+const BD0 = {
+  mascotas: {nombre:'mascotas', cols:['id','nombre','animal','edad','color','dueno_id'], filas:[
+    [1,'Firulais','perro',3,'café',1],
+    [2,'Michi','gato',5,'negro',2],
+    [3,'Nemo','pez',1,'naranja',3],
+    [4,'Bolita','hámster',2,'blanco',1],
+    [5,'Rocky','perro',7,'negro',4],
+    [6,'Luna','gato',6,'blanco',2],
+    [7,'Pepe','loro',10,'verde',3],
+    [8,'Copito','conejo',4,'blanco',null]
+  ]},
+  duenos: {nombre:'duenos', cols:['id','nombre','ciudad'], filas:[
+    [1,'Ana','Bogotá'],[2,'Luis','Lima'],[3,'Sofía','Quito'],[4,'Mateo','Madrid'],[5,'Valentina','Ciudad de México']
+  ]}
+};
+function tablasIniciales(){
+  const t = {};
+  for (const [k, v] of Object.entries(BD0)) t[k] = {nombre:v.nombre, cols:[...v.cols], rows:v.filas.map(f => Object.fromEntries(v.cols.map((c,i) => [c, f[i]])))};
+  return t;
+}
+const clonar = o => JSON.parse(JSON.stringify(o));
+function nuevaBD(){ return {tablas: tablasIniciales(), respaldo: null}; }
+
+class ErrorSQL extends Error {}
+const E = m => new ErrorSQL(m);
+
+// ---------- 1. Partir el texto en pedacitos (tokens) ----------
+function tokenizar(sql){
+  const T = [];
+  const re = /\s+|--[^\n]*|('(?:[^']|'')*'|"[^"]*")|(\d+(?:\.\d+)?)|([A-Za-zÀ-ÿ_][\wÀ-ÿ]*(?:\.(?:[A-Za-zÀ-ÿ_][\wÀ-ÿ]*|\*))?)|(<=|>=|<>|!=|==|=|<|>|,|\(|\)|\*|;)/y;
+  let i = 0;
+  while (i < sql.length){
+    re.lastIndex = i;
+    const m = re.exec(sql);
+    if (!m){
+      const resto = sql.slice(i);
+      if (/^['"]/.test(resto)) throw E("Te faltó cerrar una comilla ✏️ Los textos van entre comillas, así: 'gato'");
+      throw E(`No entiendo este pedacito: «${resto.slice(0,12)}»`);
+    }
+    i = re.lastIndex;
+    if (m[1]) T.push({t:'s', v: m[1][0] === "'" ? m[1].slice(1,-1).replace(/''/g,"'") : m[1].slice(1,-1)});
+    else if (m[2]) T.push({t:'n', v: parseFloat(m[2])});
+    else if (m[3]) T.push({t:'w', v: m[3], u: norm(m[3]).toUpperCase()});
+    else if (m[4]) T.push({t:'p', v: m[4] === '==' ? '=' : m[4]});
+  }
+  return T;
+}
+
+// ---------- 2. Entender la orden (parser) ----------
+const RESERV = new Set(['SELECT','FROM','WHERE','JOIN','INNER','LEFT','OUTER','ON','GROUP','BY','ORDER','LIMIT','OFFSET','HAVING','AS','AND','OR','NOT','SET','VALUES','INTO','ASC','DESC','DISTINCT','LIKE','IN','BETWEEN','IS','NULL']);
+const AGG = new Set(['COUNT','SUM','AVG','MIN','MAX']);
+
+function etiqueta(e){
+  if (e.k === 'col') return e.n;
+  if (e.k === 'lit') return e.v === null ? 'NULL' : String(e.v);
+  if (e.k === 'agg') return `${e.f}(${e.dist ? 'DISTINCT ' : ''}${e.arg ? etiqueta(e.arg) : '*'})`;
+  return '?';
+}
+
+function parsear(T){
+  let i = 0;
+  const fin = () => i >= T.length;
+  const pk = () => T[i];
+  const take = () => T[i++];
+  const kw = k => T[i] && T[i].t === 'w' && T[i].u === k;
+  const p = c => T[i] && T[i].t === 'p' && T[i].v === c;
+  const needKw = (k, msg) => { if (!kw(k)) throw E(msg || `Aquí falta la palabra ${k}`); i++; };
+  const needP = (c, msg) => { if (!p(c)) throw E(msg || `Aquí falta un «${c}»`); i++; };
+  const nombre = que => { const t = take(); if (!t || t.t !== 'w') throw E(`Aquí va el nombre de ${que}`); return t.v; };
+  const lista = f => { const l = [f()]; while (p(',')){ i++; l.push(f()); } return l; };
+
+  function valor(aggOk){
+    const t = pk();
+    if (!t) throw E('La orden terminó antes de tiempo 🤔 ¿Te faltó algo al final?');
+    if (t.t === 's' || t.t === 'n'){ i++; return {k:'lit', v:t.v}; }
+    if (t.t === 'w'){
+      if (t.u === 'NULL'){ i++; return {k:'lit', v:null}; }
+      if (t.u === 'TRUE' || t.u === 'FALSE'){ i++; return {k:'lit', v: t.u === 'TRUE' ? 1 : 0}; }
+      if (AGG.has(t.u) && T[i+1] && T[i+1].t === 'p' && T[i+1].v === '('){
+        if (!aggOk) throw E(`${t.u}( ) no se puede usar aquí`);
+        i += 2;
+        let dist = false; if (kw('DISTINCT')){ i++; dist = true; }
+        let arg = null;
+        if (p('*')) i++; else arg = valor(false);
+        needP(')', `Te faltó cerrar el paréntesis de ${t.u}( )`);
+        return {k:'agg', f:t.u, arg, dist};
+      }
+      if (RESERV.has(t.u)) throw E(`Aquí esperaba el nombre de una columna, pero encontré la palabra ${t.v}`);
+      i++; return {k:'col', n:t.v};
+    }
+    throw E(`No esperaba «${t.v}» aquí`);
+  }
+  function item(){
+    let e;
+    if (p('*')){ i++; e = {k:'star'}; }
+    else if (T[i] && T[i].t === 'w' && T[i].v.endsWith('.*')) e = {k:'star', tabla: take().v.slice(0,-2)};
+    else e = valor(true);
+    if (kw('AS')){ i++; const t = take(); if (!t || (t.t !== 'w' && t.t !== 's')) throw E('Después de AS va un apodo'); e.alias = t.v; }
+    else if (T[i] && T[i].t === 'w' && !RESERV.has(T[i].u)) e.alias = take().v;
+    return e;
+  }
+  function cond(){ let a = y(); while (kw('OR')){ i++; a = {k:'or', a, b:y()}; } return a; }
+  function y(){ let a = no(); while (kw('AND')){ i++; a = {k:'and', a, b:no()}; } return a; }
+  function no(){ if (kw('NOT')){ i++; return {k:'not', a:no()}; } return cmp(); }
+  function cmp(){
+    if (p('(')){ i++; const c = cond(); needP(')', 'Te faltó cerrar un paréntesis'); return c; }
+    const a = valor(true);
+    if (kw('IS')){ i++; let neg = false; if (kw('NOT')){ i++; neg = true; } needKw('NULL', 'Después de IS va NULL (o IS NOT NULL)'); return {k:'isnull', a, neg}; }
+    let neg = false; if (kw('NOT')){ i++; neg = true; }
+    if (kw('LIKE')){ i++; return {k:'like', a, b:valor(false), neg}; }
+    if (kw('IN')){ i++; needP('(', "Después de IN van paréntesis: IN ('gato', 'perro')"); const l = lista(() => valor(false)); needP(')', 'Te faltó cerrar el paréntesis del IN'); return {k:'in', a, l, neg}; }
+    if (kw('BETWEEN')){ i++; const lo = valor(false); needKw('AND', 'BETWEEN se escribe así: BETWEEN 2 AND 5'); return {k:'between', a, lo, hi:valor(false), neg}; }
+    if (neg) throw E('Después de NOT esperaba LIKE, IN o BETWEEN');
+    const t = pk();
+    if (t && t.t === 'p' && ['=','!=','<>','<','>','<=','>='].includes(t.v)){ i++; return {k:'cmp', op:t.v, a, b:valor(true)}; }
+    throw E(`Después de «${etiqueta(a)}» falta una comparación, como = o >`);
+  }
+  function tabla(){
+    const n = nombre('una tabla');
+    let alias = null;
+    if (kw('AS')){ i++; alias = nombre('un apodo'); }
+    else if (T[i] && T[i].t === 'w' && !RESERV.has(T[i].u)) alias = take().v;
+    return {n, alias};
+  }
+  function select(){
+    needKw('SELECT');
+    const s = {k:'select', dist:false, joins:[], orden:[]};
+    if (kw('DISTINCT')){ i++; s.dist = true; }
+    if (kw('FROM')) throw E('Después de SELECT di qué columnas quieres ver, o * para verlas todas');
+    s.items = lista(item);
+    needKw('FROM', 'Falta FROM: hay que decir de qué tabla sacar los datos (ej: FROM mascotas)');
+    s.from = tabla();
+    while (kw('JOIN') || kw('INNER') || kw('LEFT')){
+      let left = false;
+      if (kw('LEFT')){ i++; left = true; if (kw('OUTER')) i++; } else if (kw('INNER')) i++;
+      needKw('JOIN');
+      const t = tabla();
+      needKw('ON', 'Después del JOIN va ON, para decir cómo se juntan (ej: ON mascotas.dueno_id = duenos.id)');
+      s.joins.push({t, left, on:cond()});
+    }
+    if (kw('WHERE')){ i++; s.where = cond(); }
+    if (kw('GROUP')){ i++; needKw('BY', 'Se escribe GROUP BY'); s.grupo = lista(() => valor(false)); }
+    if (kw('HAVING')){ i++; s.having = cond(); }
+    if (kw('ORDER')){
+      i++; needKw('BY', 'Se escribe ORDER BY');
+      s.orden = lista(() => { const e = valor(true); let desc = false; if (kw('DESC')){ i++; desc = true; } else if (kw('ASC')) i++; return {e, desc}; });
+    }
+    if (kw('LIMIT')){
+      i++; const t = take(); if (!t || t.t !== 'n') throw E('Después de LIMIT va un número');
+      s.limit = t.v;
+      if (kw('OFFSET')){ i++; const o = take(); if (!o || o.t !== 'n') throw E('Después de OFFSET va un número'); s.offset = o.v; }
+    }
+    return s;
+  }
+  function insert(){
+    needKw('INSERT'); needKw('INTO', 'Se escribe INSERT INTO');
+    const n = nombre('una tabla');
+    let cols = null;
+    if (p('(')){ i++; cols = lista(() => nombre('una columna')); needP(')', 'Te faltó cerrar el paréntesis de las columnas'); }
+    needKw('VALUES', 'Falta VALUES, y después los datos entre paréntesis');
+    const filas = lista(() => {
+      needP('(', "Los datos van entre paréntesis: VALUES ('Toby', 'perro', 1)");
+      const f = lista(() => valor(false));
+      needP(')', 'Te faltó cerrar el paréntesis de VALUES');
+      return f;
+    });
+    return {k:'insert', n, cols, filas};
+  }
+  function update(){
+    needKw('UPDATE');
+    const n = nombre('una tabla');
+    needKw('SET', 'Después del nombre de la tabla va SET (ej: SET edad = 4)');
+    const sets = lista(() => { const c = nombre('una columna'); needP('=', 'En SET se usa = (ej: SET edad = 4)'); return {c, v:valor(false)}; });
+    let where = null; if (kw('WHERE')){ i++; where = cond(); }
+    return {k:'update', n, sets, where};
+  }
+  function borrar(){
+    needKw('DELETE'); needKw('FROM', 'Se escribe DELETE FROM y el nombre de la tabla');
+    const n = nombre('una tabla');
+    let where = null; if (kw('WHERE')){ i++; where = cond(); }
+    return {k:'delete', n, where};
+  }
+  function saltarDefinicion(){
+    let prof = 0;
+    while (!fin()){
+      if (p('(')) prof++;
+      else if (p(')')){ if (prof === 0) return; prof--; }
+      else if (p(',') && prof === 0) return;
+      i++;
+    }
+  }
+  function crear(){
+    needKw('CREATE');
+    if (kw('UNIQUE')) i++;
+    if (kw('INDEX')){ i = T.length; return {k:'index'}; }
+    needKw('TABLE', 'Para crear una tabla se escribe CREATE TABLE');
+    const n = nombre('la tabla nueva');
+    needP('(', 'Después del nombre van las columnas entre paréntesis');
+    const cols = [];
+    for (;;){
+      const t = take();
+      if (!t) throw E('Te faltó cerrar el paréntesis de CREATE TABLE');
+      if (t.t === 'w' && !['PRIMARY','FOREIGN','UNIQUE','CONSTRAINT','CHECK'].includes(t.u)) cols.push(t.v);
+      saltarDefinicion();
+      if (p(',')){ i++; continue; }
+      if (p(')')){ i++; break; }
+      throw E('Te faltó cerrar el paréntesis de CREATE TABLE');
+    }
+    if (!cols.length) throw E('La tabla necesita al menos una columna');
+    return {k:'create', n, cols};
+  }
+  function alterar(){
+    needKw('ALTER'); needKw('TABLE', 'Se escribe ALTER TABLE');
+    const n = nombre('una tabla');
+    if (kw('ADD')){ i++; if (kw('COLUMN')) i++; const c = nombre('la columna nueva'); while (!fin()) i++; return {k:'addcol', n, c}; }
+    if (kw('DROP')){ i++; if (kw('COLUMN')) i++; const c = nombre('la columna'); return {k:'dropcol', n, c}; }
+    throw E('En este laboratorio ALTER TABLE sabe ADD COLUMN y DROP COLUMN');
+  }
+
+  let st;
+  const t0 = pk();
+  const u = t0 && t0.u;
+  if (u === 'SELECT') st = select();
+  else if (u === 'INSERT') st = insert();
+  else if (u === 'UPDATE') st = update();
+  else if (u === 'DELETE') st = borrar();
+  else if (u === 'CREATE') st = crear();
+  else if (u === 'ALTER') st = alterar();
+  else if (u === 'DROP'){ i++; needKw('TABLE', 'Se escribe DROP TABLE'); st = {k:'drop', n:nombre('una tabla')}; }
+  else if (u === 'BEGIN' || u === 'START'){ i++; while (!fin()) i++; st = {k:'begin'}; }
+  else if (u === 'COMMIT' || u === 'END'){ i = T.length; st = {k:'commit'}; }
+  else if (u === 'ROLLBACK'){ i = T.length; st = {k:'rollback'}; }
+  else if (u === 'SHOW'){ i = T.length; st = {k:'show'}; }
+  else throw E('Las órdenes de SQL empiezan con SELECT, INSERT, UPDATE, DELETE o CREATE 😊');
+  if (!fin()) throw E(`Sobra algo o falta una coma cerca de «${T[i].v}»`);
+  return st;
+}
+
+// ---------- 3. Hacer lo que dice la orden ----------
+function getT(db, n){
+  const t = db.tablas[norm(n)];
+  if (!t){
+    const hay = Object.values(db.tablas).map(t => t.nombre).join(', ') || '(ninguna)';
+    throw E(`No existe la tabla «${n}». Las tablas que hay son: ${hay}`);
+  }
+  return t;
+}
+function colDe(t, c){
+  const k = t.cols.find(x => norm(x) === norm(c));
+  if (!k) throw E(`La tabla ${t.nombre} no tiene la columna «${c}». Sus columnas son: ${t.cols.join(', ')}`);
+  return k;
+}
+// El "contexto" sabe el valor de cada columna para la fila que se está mirando
+function ctxVacio(){ return {v:new Map(), amb:new Set(), de:new Map()}; }
+function ctxAdd(ctx, t, alias, row){
+  for (const c of t.cols){
+    const val = row ? (row[c] ?? null) : null, nc = norm(c);
+    ctx.v.set(norm(t.nombre) + '.' + nc, val);
+    if (alias) ctx.v.set(norm(alias) + '.' + nc, val);
+    if (ctx.de.has(nc) && ctx.de.get(nc) !== t.nombre) ctx.amb.add(nc);
+    else { ctx.v.set(nc, val); ctx.de.set(nc, t.nombre); }
+  }
+}
+function resolver(ctx, n){
+  const nn = norm(n);
+  if (ctx.amb.has(nn)) throw E(`«${n}» está en las dos tablas. Escribe de cuál, por ejemplo: mascotas.${n} o duenos.${n}`);
+  if (ctx.v.has(nn)) return ctx.v.get(nn);
+  const cols = [...ctx.v.keys()].filter(k => !k.includes('.'));
+  throw E(`No encuentro la columna «${n}». Si querías escribir un texto, ponlo entre comillas: '${n}'. Las columnas que hay son: ${cols.join(', ')}`);
+}
+function cmpV(a, b){
+  if (a == null || b == null) return null;
+  const na = typeof a === 'number' ? a : (String(a).trim() !== '' && !isNaN(a) ? +a : NaN);
+  const nb = typeof b === 'number' ? b : (String(b).trim() !== '' && !isNaN(b) ? +b : NaN);
+  if (!isNaN(na) && !isNaN(nb)) return na < nb ? -1 : na > nb ? 1 : 0;
+  const sa = norm(a), sb = norm(b);
+  return sa < sb ? -1 : sa > sb ? 1 : 0;
+}
+function ev(e, ctx, grupo){
+  if (e.k === 'lit') return e.v;
+  if (e.k === 'col') return resolver(ctx, e.n);
+  if (e.k === 'agg'){
+    if (!grupo) throw E(`${e.f}( ) trabaja con un grupo de filas. Para filtrar con ${e.f} usa HAVING después de GROUP BY`);
+    let vals = e.arg ? grupo.map(c => ev(e.arg, c, null)).filter(v => v != null) : grupo.map(() => 1);
+    if (e.dist) vals = [...new Map(vals.map(v => [norm(v), v])).values()];
+    if (e.f === 'COUNT') return vals.length;
+    if (!vals.length) return null;
+    if (e.f === 'SUM' || e.f === 'AVG'){
+      const nums = vals.map(Number);
+      if (nums.some(isNaN)) throw E(`${e.f}( ) solo sirve con números`);
+      const s = nums.reduce((x, y) => x + y, 0);
+      return e.f === 'SUM' ? s : Math.round(s / nums.length * 100) / 100;
+    }
+    return vals.reduce((m, v) => { const c = cmpV(v, m); return (e.f === 'MIN' ? c < 0 : c > 0) ? v : m; });
+  }
+}
+function prueba(c, ctx, g){
+  switch (c.k){
+    case 'or': return prueba(c.a, ctx, g) || prueba(c.b, ctx, g);
+    case 'and': return prueba(c.a, ctx, g) && prueba(c.b, ctx, g);
+    case 'not': return !prueba(c.a, ctx, g);
+    case 'isnull': return (ev(c.a, ctx, g) == null) !== c.neg;
+    case 'like': {
+      const v = ev(c.a, ctx, g), pat = ev(c.b, ctx, g);
+      if (v == null || pat == null) return false;
+      const re = new RegExp('^' + norm(pat).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$');
+      return re.test(norm(v)) !== c.neg;
+    }
+    case 'in': {
+      const v = ev(c.a, ctx, g); if (v == null) return false;
+      return c.l.some(x => cmpV(v, ev(x, ctx, g)) === 0) !== c.neg;
+    }
+    case 'between': {
+      const v = ev(c.a, ctx, g), r1 = cmpV(v, ev(c.lo, ctx, g)), r2 = cmpV(v, ev(c.hi, ctx, g));
+      if (r1 === null || r2 === null) return false;
+      return (r1 >= 0 && r2 <= 0) !== c.neg;
+    }
+    case 'cmp': {
+      const r = cmpV(ev(c.a, ctx, g), ev(c.b, ctx, g));
+      if (r === null) return false;
+      return {'=':r === 0, '!=':r !== 0, '<>':r !== 0, '<':r < 0, '>':r > 0, '<=':r <= 0, '>=':r >= 0}[c.op];
+    }
+  }
+}
+// Recorre una condición o expresión
+function nodos(n, f){ if (!n || typeof n !== 'object') return; f(n); ['a','b','arg','lo','hi'].forEach(k => nodos(n[k], f)); if (n.l) n.l.forEach(x => nodos(x, f)); }
+function tieneAgg(n){ let s = false; nodos(n, x => { if (x.k === 'agg') s = true; }); return s; }
+// Cambia los apodos (AS) por lo que significan, para usarlos en ORDER BY y HAVING
+function sinApodos(n, apodos){
+  if (!n || typeof n !== 'object') return n;
+  if (n.k === 'col' && apodos.has(norm(n.n))) return apodos.get(norm(n.n));
+  const r = {...n};
+  ['a','b','arg','lo','hi'].forEach(k => { if (n[k]) r[k] = sinApodos(n[k], apodos); });
+  if (n.l) r.l = n.l.map(x => sinApodos(x, apodos));
+  return r;
+}
+
+function ejecSelect(db, s){
+  const fuentes = [{t:getT(db, s.from.n), alias:s.from.alias}, ...s.joins.map(j => ({t:getT(db, j.t.n), alias:j.t.alias}))];
+  const esquema = ctxVacio();
+  fuentes.forEach(f => ctxAdd(esquema, f.t, f.alias, null));
+  const apodos = new Map(s.items.filter(x => x.alias && x.k !== 'star').map(x => [norm(x.alias), x]));
+  const having = s.having && sinApodos(s.having, apodos);
+  const orden = s.orden.map(o => ({e: sinApodos(o.e, apodos), desc:o.desc}));
+  // Revisar que todas las columnas existan, aunque la tabla esté vacía
+  const chequear = n => nodos(n, x => { if (x.k === 'col') resolver(esquema, x.n); });
+  s.items.forEach(x => {
+    if (x.k !== 'star') return chequear(x);
+    if (x.tabla && !fuentes.some(f => norm(f.t.nombre) === norm(x.tabla) || (f.alias && norm(f.alias) === norm(x.tabla))))
+      throw E(`No hay ninguna tabla llamada «${x.tabla}» en esta consulta`);
+  });
+  s.joins.forEach(j => chequear(j.on));
+  if (s.where){ chequear(s.where); if (tieneAgg(s.where)) throw E('COUNT, SUM, AVG, MIN y MAX no van en el WHERE. Para filtrar grupos usa HAVING, después de GROUP BY'); }
+  (s.grupo || []).forEach(chequear);
+  if (having) chequear(having);
+  orden.forEach(o => chequear(o.e));
+
+  // Juntar tablas (JOIN)
+  const armar = partes => { const c = ctxVacio(); partes.forEach((r, k) => ctxAdd(c, fuentes[k].t, fuentes[k].alias, r)); return c; };
+  let combos = fuentes[0].t.rows.map(r => [r]);
+  s.joins.forEach((j, k) => {
+    const t = fuentes[k + 1].t, nuevo = [];
+    combos.forEach(cb => {
+      let alguno = false;
+      t.rows.forEach(r => { const p = [...cb, r]; if (prueba(j.on, armar(p), null)){ nuevo.push(p); alguno = true; } });
+      if (!alguno && j.left) nuevo.push([...cb, null]);
+    });
+    combos = nuevo;
+  });
+  let ctxs = combos.map(armar);
+  if (s.where) ctxs = ctxs.filter(c => prueba(s.where, c, null));
+
+  // Agrupar (GROUP BY o funciones como COUNT)
+  const agrupa = s.grupo || having || s.items.some(tieneAgg) || orden.some(o => tieneAgg(o.e));
+  let salidas;
+  if (agrupa){
+    const m = new Map();
+    if (!s.grupo) m.set('', ctxs);
+    else ctxs.forEach(c => {
+      const k = JSON.stringify(s.grupo.map(g => { const v = ev(g, c, null); return v == null ? null : norm(v); }));
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(c);
+    });
+    salidas = [...m.values()].map(g => ({c: g[0] || esquema, g}));
+    if (having) salidas = salidas.filter(o => prueba(having, o.c, o.g));
+  } else salidas = ctxs.map(c => ({c, g:null}));
+
+  // Elegir columnas (SELECT)
+  const columnas = [], getters = [];
+  s.items.forEach(x => {
+    if (x.k === 'star'){
+      fuentes.forEach(f => {
+        if (x.tabla && norm(f.t.nombre) !== norm(x.tabla) && !(f.alias && norm(f.alias) === norm(x.tabla))) return;
+        f.t.cols.forEach(c => {
+          columnas.push(fuentes.length > 1 ? `${f.t.nombre}.${c}` : c);
+          const key = norm(f.t.nombre) + '.' + norm(c);
+          getters.push(o => o.c.v.get(key) ?? null);
+        });
+      });
+    } else { columnas.push(x.alias || etiqueta(x)); getters.push(o => ev(x, o.c, o.g)); }
+  });
+  let res = salidas.map(o => ({o, vals:getters.map(f => f(o))}));
+
+  // Ordenar (ORDER BY)
+  if (orden.length){
+    res.sort((A, B) => {
+      for (const {e, desc} of orden){
+        let a, b;
+        if (e.k === 'lit' && typeof e.v === 'number'){ a = A.vals[e.v - 1]; b = B.vals[e.v - 1]; }
+        else { a = ev(e, A.o.c, A.o.g); b = ev(e, B.o.c, B.o.g); }
+        const r = a == null && b == null ? 0 : a == null ? -1 : b == null ? 1 : cmpV(a, b);
+        if (r) return desc ? -r : r;
+      }
+      return 0;
+    });
+  }
+  let rows = res.map(r => r.vals);
+  if (s.dist){
+    const vistos = new Set();
+    rows = rows.filter(r => { const k = JSON.stringify(r.map(v => v == null ? null : norm(v))); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  }
+  if (s.offset) rows = rows.slice(s.offset);
+  if (s.limit != null) rows = rows.slice(0, s.limit);
+  return {cols:columnas, rows, msg: rows.length ? `👀 ${rows.length} fila${rows.length === 1 ? '' : 's'}` : '🤷 Ninguna fila cumple eso'};
+}
+
+function ejecutar(db, st){
+  const vacio = ctxVacio();
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+  switch (st.k){
+    case 'select': return ejecSelect(db, st);
+    case 'insert': {
+      const t = getT(db, st.n);
+      const cols = st.cols ? st.cols.map(c => colDe(t, c)) : t.cols;
+      st.filas.forEach(f => {
+        if (f.length !== cols.length) throw E(`Pusiste ${f.length} dato${f.length === 1 ? '' : 's'}, pero son ${cols.length} columnas (${cols.join(', ')}). Tip: escribe las columnas que vas a llenar entre paréntesis, después del nombre de la tabla`);
+        const fila = Object.fromEntries(t.cols.map(c => [c, null]));
+        cols.forEach((c, k) => fila[c] = ev(f[k], vacio, null));
+        if ('id' in fila){
+          if (fila.id == null) fila.id = Math.max(0, ...t.rows.map(r => +r.id || 0)) + 1;
+          else if (t.rows.some(r => cmpV(r.id, fila.id) === 0)) throw E(`Ya existe una fila con id ${fila.id}. ¡La llave primaria no se puede repetir! 🔑`);
+        }
+        t.rows.push(fila);
+      });
+      return {msg:`✅ Se ${st.filas.length === 1 ? 'agregó' : 'agregaron'} ${plural(st.filas.length, 'fila', 'filas')} a ${t.nombre}`};
+    }
+    case 'update': {
+      const t = getT(db, st.n);
+      const sets = st.sets.map(s => ({c:colDe(t, s.c), v:s.v}));
+      const esq = ctxVacio(); ctxAdd(esq, t, null, null);
+      if (st.where) nodos(st.where, x => { if (x.k === 'col') resolver(esq, x.n); });
+      let n = 0;
+      t.rows.forEach(r => {
+        const c = ctxVacio(); ctxAdd(c, t, null, r);
+        if (st.where && !prueba(st.where, c, null)) return;
+        const nuevos = sets.map(s => ev(s.v, c, null));
+        sets.forEach((s, k) => r[s.c] = nuevos[k]);
+        n++;
+      });
+      return {msg:`✏️ Se ${n === 1 ? 'cambió' : 'cambiaron'} ${plural(n, 'fila', 'filas')}` + (st.where ? '' : '. ¡Ojo! Sin WHERE se cambian TODAS 😮')};
+    }
+    case 'delete': {
+      const t = getT(db, st.n);
+      const esq = ctxVacio(); ctxAdd(esq, t, null, null);
+      if (st.where) nodos(st.where, x => { if (x.k === 'col') resolver(esq, x.n); });
+      const antes = t.rows.length;
+      t.rows = st.where ? t.rows.filter(r => { const c = ctxVacio(); ctxAdd(c, t, null, r); return !prueba(st.where, c, null); }) : [];
+      const n = antes - t.rows.length;
+      return {msg:`🗑️ Se ${n === 1 ? 'borró' : 'borraron'} ${plural(n, 'fila', 'filas')}` + (st.where ? '' : '. ¡Ups! Sin WHERE se borra TODO. Aprieta 🔄 para recuperarlas')};
+    }
+    case 'create': {
+      if (db.tablas[norm(st.n)]) throw E(`Ya existe una tabla llamada ${st.n}`);
+      db.tablas[norm(st.n)] = {nombre:st.n, cols:[...new Set(st.cols)], rows:[]};
+      return {msg:`🏗️ Tabla ${st.n} creada con las columnas: ${st.cols.join(', ')}. ¡Ahora está vacía, llénala con INSERT!`};
+    }
+    case 'drop': { const t = getT(db, st.n); delete db.tablas[norm(t.nombre)]; return {msg:`💥 La tabla ${t.nombre} se borró completa`}; }
+    case 'addcol': {
+      const t = getT(db, st.n);
+      if (t.cols.some(c => norm(c) === norm(st.c))) throw E(`La tabla ya tiene una columna ${st.c}`);
+      t.cols.push(st.c); t.rows.forEach(r => r[st.c] = null);
+      return {msg:`🔧 Columna ${st.c} agregada. Por ahora está vacía (NULL) en todas las filas`};
+    }
+    case 'dropcol': {
+      const t = getT(db, st.n), c = colDe(t, st.c);
+      t.cols = t.cols.filter(x => x !== c); t.rows.forEach(r => delete r[c]);
+      return {msg:`🔧 Columna ${c} borrada`};
+    }
+    case 'index': return {msg:'📇 Índice creado. Aquí no se nota, pero en una base de datos real hace que buscar sea súper rápido'};
+    case 'begin': db.respaldo = clonar(db.tablas); return {msg:'📦 Empezó una transacción. Lo que hagas ahora se puede deshacer con ROLLBACK'};
+    case 'commit': if (!db.respaldo) return {msg:'✅ Guardado (no había ninguna transacción abierta)'}; db.respaldo = null; return {msg:'✅ COMMIT: los cambios quedaron guardados'};
+    case 'rollback':
+      if (!db.respaldo) throw E('No hay nada que deshacer. Primero escribe BEGIN para empezar una transacción');
+      db.tablas = db.respaldo; db.respaldo = null;
+      return {msg:'⏪ ROLLBACK: todo volvió a como estaba antes del BEGIN'};
+    case 'show': return {cols:['tabla','columnas','filas'], rows:Object.values(db.tablas).map(t => [t.nombre, t.cols.join(', '), t.rows.length]), msg:'🗄️ Tablas'};
+  }
+}
+
+// Corre una o varias órdenes separadas por ;
+function correrSQL(db, sql){
+  sql = sql.replace(/[‘’´`]/g, "'").replace(/[“”]/g, '"');
+  const T = tokenizar(sql);
+  const partes = [[]];
+  T.forEach(t => { if (t.t === 'p' && t.v === ';') partes.push([]); else partes[partes.length - 1].push(t); });
+  const ordenes = partes.filter(p => p.length);
+  if (!ordenes.length) throw E('Escribe una orden primero ✍️');
+  let ult = null; const msgs = [];
+  for (const p of ordenes){ ult = ejecutar(db, parsear(p)); msgs.push(ult.msg); }
+  return {...ult, msgs};
+}
+
+// ---------- Dibujar tablas ----------
+function tablaHTML(cols, rows){
+  if (!cols.length) return '';
+  return `<div class="tabla-env"><table class="tabla"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+    rows.length ? rows.map(r => `<tr>${r.map(v => v == null ? '<td class="nulo">NULL</td>' : `<td>${esc(v)}</td>`).join('')}</tr>`).join('')
+                : `<tr><td colspan="${cols.length}" class="nulo">(vacía)</td></tr>`
+  }</tbody></table></div>`;
+}
+function tablasBD(db){
+  const ts = Object.values(db.tablas);
+  if (!ts.length) return '<p class="sub">No queda ninguna tabla 😮 Aprieta 🔄 para volver a empezar.</p>';
+  return ts.map(t => `<p class="tabla-nombre">${esc(t.nombre)}</p>` + tablaHTML(t.cols, t.rows.map(r => t.cols.map(c => r[c])))).join('');
+}
+</script>
+
+<script>
+// ===== Paso a paso: cómo SQL responde una pregunta =====
+const PASOS = [
+  {b:'1. FROM', t:'Primero SQL abre el cuaderno: <b>FROM mascotas</b> dice de qué tabla sacar los datos. Por ahora mira todas las filas.', c:'SELECT * FROM mascotas'},
+  {b:'2. WHERE', t:'Después filtra: <b>WHERE animal = \'gato\'</b> se queda solo con las filas donde el animal es gato. Las demás se apartan.', c:"SELECT * FROM mascotas WHERE animal = 'gato'"},
+  {b:'3. SELECT', t:'Ahora elige las columnas: <b>SELECT nombre, edad</b>. Las otras columnas no se muestran.', c:"SELECT nombre, edad FROM mascotas WHERE animal = 'gato'"},
+  {b:'4. ORDER BY', t:'Por último ordena: <b>ORDER BY edad</b> pone primero al más joven. ¡Listo, esa es la respuesta! 🎉', c:"SELECT nombre, edad FROM mascotas WHERE animal = 'gato' ORDER BY edad"}
+];
+(function(){
+  const cont = $('#pasos');
+  function mostrar(k){
+    [...cont.children].forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', j === k); });
+    $('#pasoTxt').innerHTML = PASOS[k].t;
+    $('#pasoCmd').textContent = PASOS[k].c + ';';
+    const r = correrSQL(nuevaBD(), PASOS[k].c);
+    $('#pasoTabla').innerHTML = tablaHTML(r.cols, r.rows);
+  }
+  PASOS.forEach((p, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.b; b.onclick = () => mostrar(k); cont.appendChild(b); });
+  mostrar(0);
+})();
+
+// ===== Laboratorio =====
+let labBD = nuevaBD();
+const IDEAS = [
+  'SELECT * FROM mascotas;',
+  "SELECT nombre FROM mascotas WHERE animal = 'perro';",
+  'SELECT nombre, edad FROM mascotas ORDER BY edad DESC;',
+  'SELECT animal, COUNT(*) FROM mascotas GROUP BY animal;',
+  'SELECT mascotas.nombre, duenos.nombre FROM mascotas JOIN duenos ON mascotas.dueno_id = duenos.id;',
+  "INSERT INTO mascotas (nombre, animal, edad) VALUES ('Toby', 'perro', 1);",
+  'DELETE FROM mascotas;'
+];
+function labCorrer(){
+  const sql = $('#labSql').value;
+  const out = $('#labRes');
+  try {
+    const r = correrSQL(labBD, sql);
+    out.innerHTML = `<p class="lab-msg">${r.msgs.map(esc).join('<br>')}</p>` + (r.cols ? tablaHTML(r.cols, r.rows) : '');
+  } catch(e){
+    if (!(e instanceof ErrorSQL)) { console.error(e); e = E('Algo salió raro con esa orden 🤔 Revisa cómo está escrita.'); }
+    out.innerHTML = `<p class="lab-msg mal">🙈 ${esc(e.message)}</p>`;
+  }
+  $('#labTablas').innerHTML = tablasBD(labBD);
+}
+$('#labCorrer').onclick = labCorrer;
+$('#labReset').onclick = () => { labBD = nuevaBD(); $('#labRes').innerHTML = '<p class="lab-msg">🔄 Las tablas volvieron a como estaban al principio</p>'; $('#labTablas').innerHTML = tablasBD(labBD); };
+$('#labSql').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); labCorrer(); } });
+IDEAS.forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = s; b.onclick = () => { $('#labSql').value = s; labCorrer(); }; $('#labIdeas').appendChild(b); });
+$('#labTablas').innerHTML = tablasBD(labBD);
+function probarEnLab(sql){
+  $('#labSql').value = sql;
+  labCorrer();
+  const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#laboratorio').scrollIntoView({behavior: suave ? 'smooth' : 'auto', block:'start'});
+}
+</script>
+
+<script>
+// ===== Tarjetas de comandos =====
+// [nombre, nivel (v/a/r), dibujo, qué hace, ejemplo de la vida, código, ¿se puede probar en el laboratorio?]
+const SECCIONES = [
+  {id:'s-mirar', fam:'SQL', t:'👀 SQL: mirar los datos', s:'Preguntarle cosas a la tabla, sin cambiar nada.', cmds:[
+    ['SELECT *','v','🔦📋','Muestra <b>todo</b>: todas las filas y todas las columnas de una tabla. El <code>*</code> quiere decir «todo».','Como abrir el cuaderno de la clase y mirar la lista completa.','SELECT * FROM mascotas;',1],
+    ['SELECT columnas','v','👉📋','Muestra solo las columnas que nombres, separadas por comas.','Como pedir solo los nombres de tus compañeros, sin sus edades ni teléfonos.','SELECT nombre, animal FROM mascotas;',1],
+    ['FROM','v','🗄️➡️','Dice <b>de qué tabla</b> sacar los datos. Siempre va después de lo que quieres ver.','«Tráeme galletas de la cocina»: dices de dónde sacarlas.','SELECT nombre, ciudad FROM duenos;',1],
+    ['WHERE','v','🔍🐱','Filtra: se queda solo con las filas que cumplen una condición. Los textos van entre comillas.','Como decir «solo quiero los lápices rojos» cuando buscas en tu cartuchera.',"SELECT * FROM mascotas WHERE animal = 'gato';",1],
+    ['= > < >= <= <>','v','⚖️🔢','Comparan: igual, mayor, menor, mayor o igual, menor o igual y distinto.','«Los que miden más de 1 metro pueden subir a la montaña rusa».','SELECT nombre, edad FROM mascotas WHERE edad > 4;',1],
+    ['AND / OR','v','🤝🔀','Juntan condiciones. <b>AND</b>: tienen que cumplirse las dos. <b>OR</b>: basta con que se cumpla una.','«Helado de chocolate AND con chispas» no es lo mismo que «chocolate OR vainilla».',"SELECT nombre FROM mascotas WHERE color = 'blanco' AND edad < 5;",1],
+    ['ORDER BY','v','📏⬆️','Ordena el resultado. Normalmente de menor a mayor; con <b>DESC</b>, de mayor a menor.','Como formarse en la fila por estatura.','SELECT nombre, edad FROM mascotas ORDER BY edad DESC;',1],
+    ['LIMIT','v','✋3️⃣','Muestra solo las primeras filas que digas.','«Solo los 3 primeros del podio 🥇🥈🥉».','SELECT nombre, edad FROM mascotas ORDER BY edad DESC LIMIT 3;',1],
+    ['DISTINCT','a','🧹👯','Quita los repetidos: cada valor aparece una sola vez.','Tienes 10 figuritas, pero algunas repetidas: ¿cuáles <i>distintas</i> tienes?','SELECT DISTINCT animal FROM mascotas;',1],
+    ['LIKE','a','🧩🔤','Busca textos que se parecen a un patrón. <code>%</code> significa «cualquier cosa».','Buscar a todos los que tienen un nombre que empieza con «L».',"SELECT nombre FROM mascotas WHERE nombre LIKE 'L%';",1],
+    ['IN','a','🧺✅','Revisa si un valor está dentro de una lista.','«¿Tu fruta favorita es manzana, pera o uva?»',"SELECT nombre, animal FROM mascotas WHERE animal IN ('perro', 'gato');",1],
+    ['BETWEEN','a','↔️🔢','Busca valores que están entre dos números (contando los dos).','Un juego «para niños entre 6 y 10 años».','SELECT nombre, edad FROM mascotas WHERE edad BETWEEN 2 AND 5;',1],
+    ['NULL / IS NULL','a','🕳️❓','<b>NULL</b> quiere decir «vacío, no sabemos». <code>IS NULL</code> busca las casillas vacías.','Copito todavía no tiene dueño: esa casilla está vacía.','SELECT nombre FROM mascotas WHERE dueno_id IS NULL;',1],
+    ['AS','a','🏷️😎','Le pone un apodo a una columna en el resultado.','Como decirle «Pepe» a tu amigo José.','SELECT nombre AS mascota, edad AS años FROM mascotas;',1]
+  ]},
+  {id:'s-cambiar', fam:'SQL', t:'✏️ SQL: cambiar los datos', s:'Agregar, cambiar y borrar filas. ¡Con cuidado!', cmds:[
+    ['INSERT INTO','v','➕🐶','Agrega una fila nueva a la tabla. Primero dices las columnas y después los datos, en el mismo orden.','Como anotar a un compañero nuevo al final de la lista del salón.',"INSERT INTO mascotas (nombre, animal, edad, color)\nVALUES ('Toby', 'perro', 1, 'café');",1],
+    ['UPDATE','v','✏️🎂','Cambia datos de filas que ya existen. ¡No olvides el WHERE o los cambiarás en <b>todas</b>!','Michi cumplió años: borras el 5 y escribes 6.',"UPDATE mascotas SET edad = 6 WHERE nombre = 'Michi';",1],
+    ['DELETE','v','🗑️⚠️','Borra filas. ¡Sin WHERE borra <b>toda</b> la tabla!','Tachar a alguien de la lista porque se cambió de colegio.',"DELETE FROM mascotas WHERE nombre = 'Nemo';",1]
+  ]},
+  {id:'s-construir', fam:'SQL', t:'🏗️ SQL: construir tablas', s:'Antes de guardar datos hay que dibujar el cuaderno.', cmds:[
+    ['CREATE TABLE','a','🏗️📋','Crea una tabla nueva y dice qué columnas tendrá y qué tipo de dato va en cada una.','Como dibujar las columnas de un cuaderno nuevo antes de escribir.','CREATE TABLE juguetes (\n  id INTEGER PRIMARY KEY,\n  nombre TEXT,\n  precio INTEGER\n);',1],
+    ['Tipos de datos','a','🔢🔤','Cada columna guarda un solo tipo: <b>INTEGER</b> (números enteros), <b>TEXT</b> (textos), <b>REAL</b> (con decimales), <b>DATE</b> (fechas), <b>BOOLEAN</b> (sí o no).','En una caja de huevos solo van huevos, no zapatos.','edad INTEGER, nombre TEXT, peso REAL',0],
+    ['PRIMARY KEY','v','🔑1️⃣','La <b>llave primaria</b>: una columna con un valor único para cada fila (casi siempre el <code>id</code>). Nunca se repite.','Tu número de lista en el salón: no hay dos niños con el mismo número.','id INTEGER PRIMARY KEY',0],
+    ['FOREIGN KEY','a','🔗🧑','La <b>llave foránea</b>: una columna que apunta al id de otra tabla. Así se conectan las tablas.','En la ficha de tu mascota anotas el número de tu casa, no toda tu dirección.','dueno_id INTEGER REFERENCES duenos(id)',0],
+    ['ALTER TABLE','a','🔧➕','Cambia una tabla que ya existe, por ejemplo para agregarle una columna.','Agregarle la columna «cumpleaños» a la lista del salón.','ALTER TABLE mascotas ADD COLUMN peso REAL;',1],
+    ['DROP TABLE','r','💥🗄️','Borra la tabla entera, con todo lo que tiene adentro. ¡No hay vuelta atrás!','Botar el cuaderno completo a la basura.','DROP TABLE juguetes;',0],
+    ['CREATE INDEX','r','📇⚡','Un <b>índice</b> hace que buscar sea mucho más rápido.','Buscar «dinosaurios» en el índice del libro, en vez de leer todas las páginas.','CREATE INDEX idx_animal ON mascotas (animal);',1]
+  ]},
+  {id:'s-contar', fam:'SQL', t:'🧮 SQL: contar y juntar', s:'Hacer cuentas con muchas filas a la vez, y juntar tablas.', cmds:[
+    ['COUNT','v','🔢🐾','Cuenta cuántas filas hay.','Contar cuántos niños vinieron hoy a clase.',"SELECT COUNT(*) FROM mascotas WHERE animal = 'perro';",1],
+    ['SUM y AVG','a','➕➗','<b>SUM</b> suma los números de una columna; <b>AVG</b> saca el promedio.','Sumar todas tus notas y sacar tu promedio del año.','SELECT SUM(edad), AVG(edad) FROM mascotas;',1],
+    ['MIN y MAX','a','🐣🐢','<b>MIN</b> encuentra el valor más pequeño y <b>MAX</b> el más grande.','¿Quién es el más bajito y el más alto de la clase?','SELECT MIN(edad), MAX(edad) FROM mascotas;',1],
+    ['GROUP BY','a','🗂️🐶','Junta en grupos las filas que tienen el mismo valor, para contar o sumar cada grupo.','Separar los Legos por color y contar cuántos hay de cada color.','SELECT animal, COUNT(*) AS cantidad\nFROM mascotas\nGROUP BY animal;',1],
+    ['HAVING','r','🗂️🔍','Es como WHERE, pero para grupos: filtra después de GROUP BY.','De los montones de Legos, quedarte solo con los colores que tienen más de 10.','SELECT animal, COUNT(*) AS cantidad\nFROM mascotas\nGROUP BY animal\nHAVING COUNT(*) > 1;',1],
+    ['JOIN','a','🧩🔗','Junta dos tablas usando la columna que las conecta. Solo muestra las filas que encontraron pareja.','Juntar la lista de mascotas con la de dueños para saber de quién es cada una.','SELECT mascotas.nombre, duenos.nombre\nFROM mascotas\nJOIN duenos ON mascotas.dueno_id = duenos.id;',1],
+    ['LEFT JOIN','r','🧩⬅️','Como JOIN, pero muestra <b>todas</b> las filas de la primera tabla, aunque no tengan pareja (lo que falta sale NULL).','La lista de todas las mascotas, incluso Copito, que todavía no tiene dueño.','SELECT mascotas.nombre, duenos.nombre\nFROM mascotas\nLEFT JOIN duenos ON mascotas.dueno_id = duenos.id;',1]
+  ]},
+  {id:'s-cuidar', fam:'SQL', t:'🛡️ SQL: cuidar los datos', s:'Para que nada quede a medias y no cualquiera pueda cambiar todo.', cmds:[
+    ['BEGIN / COMMIT','r','📦✅','Una <b>transacción</b>: varios cambios que se hacen todos juntos, o ninguno. BEGIN empieza y COMMIT guarda.','Cambiar figuritas: tú das una y recibes otra. No puede pasar solo la mitad.',"BEGIN;\nUPDATE mascotas SET edad = 8 WHERE nombre = 'Rocky';\nCOMMIT;",1],
+    ['ROLLBACK','r','⏪😅','Deshace todo lo que hiciste desde el BEGIN, como si nunca hubiera pasado.','Como el botón «deshacer» de un juego.','BEGIN;\nDELETE FROM mascotas;\nROLLBACK;\nSELECT * FROM mascotas;',1],
+    ['GRANT / REVOKE','r','🎟️🔐','<b>GRANT</b> le da permiso a una persona para leer o cambiar una tabla. <b>REVOKE</b> se lo quita.','Prestarle la llave de tu diario solo a tu mejor amigo.','GRANT SELECT ON mascotas TO profe;',0]
+  ]},
+  {id:'s-docs', fam:'NoSQL', t:'📄 NoSQL de documentos (MongoDB)', s:'Cada cosa es una ficha (documento) en formato JSON. Las fichas se guardan en colecciones.', cmds:[
+    ['insertOne','v','📄➕','Guarda una ficha nueva en una colección. ¡Cada ficha puede tener campos distintos!','Meter una tarjeta nueva en tu caja de cartas.','db.mascotas.insertOne({\n  nombre: "Toby",\n  animal: "perro",\n  juguetes: ["pelota", "hueso"]\n})'],
+    ['find','v','🔦📄','Busca fichas. Con <code>{}</code> vacío trae todas; con un filtro, solo las que coinciden.','Buscar en la caja todas las cartas de tipo fuego 🔥.','db.mascotas.find({ animal: "gato" })'],
+    ['$gt  $lt  $in','a','📏🔍','Operadores para comparar: <code>$gt</code> mayor que, <code>$lt</code> menor que, <code>$in</code> está en la lista.','Las mascotas con más de 4 años.','db.mascotas.find({ edad: { $gt: 4 } })'],
+    ['updateOne','v','✏️📄','Cambia una ficha. <code>$set</code> dice qué campo cambiar.','Corregir la edad en la tarjeta de Michi.','db.mascotas.updateOne(\n  { nombre: "Michi" },\n  { $set: { edad: 6 } }\n)'],
+    ['deleteOne','v','🗑️📄','Borra la primera ficha que coincida con el filtro.','Sacar una carta de la caja.','db.mascotas.deleteOne({ nombre: "Nemo" })'],
+    ['sort y limit','a','📏✋','Ordena (1 = de menor a mayor, -1 = de mayor a menor) y dice cuántas fichas traer.','Las 3 mascotas más viejas.','db.mascotas.find().sort({ edad: -1 }).limit(3)'],
+    ['Documentos anidados','a','🪆📄','Una ficha puede tener listas y otras fichas adentro, ¡como una muñeca rusa!','La ficha de Toby trae sus juguetes y los datos de su dueño, todo junto.','{\n  nombre: "Toby",\n  juguetes: ["pelota", "hueso"],\n  dueno: { nombre: "Ana", ciudad: "Bogotá" }\n}'],
+    ['aggregate','r','🏭🗂️','Una «fábrica» de pasos para agrupar y contar, como GROUP BY en SQL.','Contar cuántas mascotas hay de cada animal.','db.mascotas.aggregate([\n  { $group: { _id: "$animal", cantidad: { $sum: 1 } } }\n])']
+  ]},
+  {id:'s-clave', fam:'NoSQL', t:'🔑 NoSQL clave-valor (Redis)', s:'Como casilleros: cada uno tiene un nombre (la clave) y adentro una cosa (el valor). ¡Rapidísimo!', cmds:[
+    ['SET','v','🔑📥','Guarda un valor con un nombre (clave).','Guardar tu mochila en el casillero «puntos:ana».','SET puntos:ana 50'],
+    ['GET','v','🔑📤','Saca el valor guardado en una clave.','Abrir el casillero y sacar tu mochila.','GET puntos:ana'],
+    ['INCR','a','⬆️🔢','Le suma 1 al número guardado. Perfecto para contadores.','Contar los «me gusta» de un video.','INCR likes:video42'],
+    ['EXPIRE','a','⏰💨','Hace que una clave se borre sola después de unos segundos.','Un mensaje que se autodestruye, como en las películas de espías.','EXPIRE codigo:secreto 60'],
+    ['DEL','a','🗑️🔑','Borra una clave con su valor.','Vaciar el casillero.','DEL puntos:ana']
+  ]},
+  {id:'s-grafos', fam:'NoSQL', t:'🕸️ NoSQL de grafos (Neo4j)', s:'Puntos (nodos) unidos por flechas (relaciones). Ideal para amigos, mapas y recomendaciones.', cmds:[
+    ['CREATE (nodo)','a','⚪➕','Crea un nodo: un punto con una etiqueta y datos.','Dibujar un círculo con el nombre de un amigo.','CREATE (:Persona {nombre: "Ana"})'],
+    ['Relación','a','⚪➡️⚪','Une dos nodos con una flecha que dice cómo se relacionan.','Dibujar una flecha «ES_AMIGA_DE» entre Ana y Luis.','MATCH (a:Persona {nombre: "Ana"}),\n      (b:Persona {nombre: "Luis"})\nCREATE (a)-[:ES_AMIGA_DE]->(b)'],
+    ['MATCH','r','🔍🕸️','Busca caminos en el dibujo, como «los amigos de mis amigos».','Así las redes sociales te sugieren a quién seguir.','MATCH (:Persona {nombre: "Ana"})-[:ES_AMIGA_DE*2]->(amigo)\nRETURN amigo.nombre']
+  ]},
+  {id:'s-columnas', fam:'NoSQL', t:'📊 NoSQL de columnas (Cassandra)', s:'Para montañas de datos repartidos en muchas computadoras por todo el mundo.', cmds:[
+    ['CQL','r','📊🌍','Cassandra guarda muchísimos datos en muchas computadoras a la vez. Su idioma, CQL, se parece mucho a SQL.','Guardar lo que mide un termómetro cada segundo, en miles de ciudades.',"SELECT temperatura FROM lecturas\nWHERE sensor = 'patio' LIMIT 10;"]
+  ]}
+];
+const NIVEL_TXT = {v:['🟢 mucho','p-verde'], a:['🟡 a veces','p-amarillo'], r:['🔴 experto','p-rojo']};
+(function(){
+  const cont = $('#secciones');
+  SECCIONES.forEach(sec => {
+    const s = document.createElement('section');
+    s.id = sec.id;
+    s.innerHTML = `<h2>${esc(sec.t)} <span style="font-size:16px;color:var(--soft)">(${sec.cmds.length})</span></h2><p class="sub">${esc(sec.s)}</p>`;
+    const g = document.createElement('div'); g.className = 'grid';
+    sec.cmds.forEach(([n, lv, escena, que, ej, cod, probar]) => {
+      const d = document.createElement('article'); d.className = 'cmd';
+      d.innerHTML = `<div class="top"><span class="nombre">${esc(n)}</span><span class="nivel ${NIVEL_TXT[lv][1]}">${NIVEL_TXT[lv][0]}</span></div>
+        <div class="escena" aria-hidden="true">${escena}</div>
+        <p class="que">${que}</p>
+        <p class="ejemplo">🍪 ${ej}</p>
+        <code class="term"></code>`;
+      d.querySelector('code').textContent = cod;
+      if (probar){
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'probar'; b.textContent = '▶️ Probar';
+        b.setAttribute('aria-label', `Probar ${n} en el laboratorio`);
+        b.onclick = () => probarEnLab(cod); d.appendChild(b);
+      }
+      d.dataset.buscar = norm(`${sec.fam} ${sec.t} ${n} ${que.replace(/<[^>]+>/g,'')} ${ej} ${cod}`);
+      g.appendChild(d);
+    });
+    s.appendChild(g); cont.appendChild(s);
+  });
+  $('#buscar').addEventListener('input', e => {
+    const q = norm(e.target.value.trim());
+    let total = 0;
+    document.querySelectorAll('#secciones section').forEach(s => {
+      let vis = 0;
+      s.querySelectorAll('.cmd').forEach(c => { const ok = !q || c.dataset.buscar.includes(q); c.classList.toggle('oculto', !ok); if (ok) vis++; });
+      s.classList.toggle('oculto', !vis); total += vis;
+    });
+    $('#sinResultados').classList.toggle('oculto', total > 0);
+  });
+})();
+</script>
+
+<script>
+// ===== Ejercicios para practicar =====
+const NIVELES = {
+  facil:  {nombre:'🟢 Fácil',   ayuda:'Elige la respuesta correcta.'},
+  media:  {nombre:'🟡 Media',   ayuda:'Escribe la orden de SQL en la terminal de juguete. Las tablas son las mismas del laboratorio.'},
+  dificil:{nombre:'🔴 Difícil', ayuda:'Ordena las fichas o escribe órdenes más avanzadas (JOIN, GROUP BY, UPDATE, DELETE).'}
+};
+// Revisar que solo cambió lo que tenía que cambiar
+const filaDe = (db, nombre) => db.tablas.mascotas && db.tablas.mascotas.rows.find(r => norm(r.nombre) === nombre);
+const EJ = {
+  facil: [
+    {tipo:'elige', p:'Quieres ver <b>todas</b> las mascotas de la tabla. ¿Qué escribes?', ops:['SELECT * FROM mascotas;','DELETE FROM mascotas;','INSERT INTO mascotas;'], exp:'<code>SELECT *</code> quiere decir «muéstrame todo». ¡Cuidado con DELETE, que las borraría!'},
+    {tipo:'elige', texto:true, p:'En una base de datos SQL, los datos se guardan en...', ops:['Tablas con filas y columnas 📋','Dibujos y canciones 🎨','Fichas que pueden ser todas distintas 📄'], exp:'SQL usa tablas, como un cuaderno con columnas. Las fichas distintas son de NoSQL.'},
+    {tipo:'elige', p:'¿Qué palabra usas para quedarte <b>solo con los gatos</b>?', ops:['WHERE','ORDER BY','LIMIT'], exp:"<code>WHERE</code> filtra. Por ejemplo: <code>WHERE animal = 'gato'</code>."},
+    {tipo:'elige', p:'Quieres la lista de la mascota más joven a la más vieja.', ops:['ORDER BY edad','ORDER BY edad DESC','GROUP BY edad'], exp:'<code>ORDER BY</code> ordena de menor a mayor. Con <code>DESC</code> sería de mayor a menor.'},
+    {tipo:'elige', p:'¿Cuál comando <b>agrega</b> una mascota nueva?', ops:['INSERT INTO','UPDATE','SELECT'], exp:'<code>INSERT INTO</code> agrega filas. <code>UPDATE</code> cambia filas que ya existen.'},
+    {tipo:'elige', p:'Quieres saber <b>cuántos</b> perros hay.', ops:['COUNT(*)','SUM(*)','MAX(*)'], exp:'<code>COUNT</code> cuenta filas. <code>SUM</code> suma números y <code>MAX</code> busca el más grande.'},
+    {tipo:'elige', texto:true, p:'Una app de chat guarda millones de mensajes, y cada uno puede traer texto, fotos, stickers o audios. ¿Qué le sirve más?', ops:['NoSQL de documentos 📄','Una sola tabla con columnas fijas 📋','Un papelito en la nevera 📝'], exp:'Los documentos NoSQL son flexibles: cada mensaje puede tener cosas distintas, y crecen fácil a millones.'},
+    {tipo:'elige', texto:true, p:'En Redis guardas <code>puntos:ana = 50</code>. ¿Qué tipo de base de datos es?', ops:['Clave-valor 🔑','Grafo 🕸️','Tabla 📋'], exp:'Una clave (<code>puntos:ana</code>) y un valor (<code>50</code>): ¡un casillero!'},
+    {tipo:'elige', texto:true, p:'¿Para qué sirve la <b>llave primaria</b> (PRIMARY KEY)?', ops:['Para que cada fila tenga un número único, como tu número de lista 🔑','Para abrir la puerta de la computadora 🚪','Para borrar toda la tabla 💥'], exp:'La llave primaria nunca se repite, así cada fila se puede encontrar sin confundirla con otra.'},
+    {tipo:'elige', texto:true, p:'Un banco necesita que el dinero nunca se pierda ni aparezca dos veces. ¿Qué usarías?', ops:['SQL, con transacciones 🏦','Lo que sea más rápido, aunque a veces falle 🏎️','Una libreta sin columnas 📓'], exp:'Las bases SQL con transacciones (BEGIN/COMMIT) aseguran que los cambios se hacen completos o no se hacen.'}
+  ],
+  media: [
+    {tipo:'sql', p:'Muestra <b>todas las columnas</b> de todas las mascotas.', esperado:'SELECT * FROM mascotas', pista:'Empieza con <code>SELECT *</code> y luego di de qué tabla: <code>FROM ...</code>', exp:'El <code>*</code> trae todas las columnas.'},
+    {tipo:'sql', p:'Muestra solo el <b>nombre</b> de cada mascota.', esperado:'SELECT nombre FROM mascotas', pista:'En vez de <code>*</code>, escribe el nombre de la columna.', exp:'Después de SELECT van las columnas que quieres ver.'},
+    {tipo:'sql', p:'Muestra el nombre de los <b>gatos</b>.', esperado:"SELECT nombre FROM mascotas WHERE animal = 'gato'", pista:"Usa <code>WHERE animal = 'gato'</code>. ¡No olvides las comillas!", exp:'WHERE se queda solo con las filas que cumplen la condición.'},
+    {tipo:'sql', p:'Muestra el <b>nombre y la edad</b> de las mascotas que tienen <b>más de 4 años</b>.', esperado:'SELECT nombre, edad FROM mascotas WHERE edad > 4', pista:'Dos columnas separadas por coma, y <code>WHERE edad > 4</code>.', exp:'Los números van sin comillas.'},
+    {tipo:'sql', orden:true, p:'Muestra el nombre de las mascotas, de la <b>más joven a la más vieja</b>.', esperado:'SELECT nombre FROM mascotas ORDER BY edad', pista:'Al final agrega <code>ORDER BY edad</code>.', exp:'ORDER BY ordena de menor a mayor si no le dices nada más.'},
+    {tipo:'cambio', p:'Agrega a la tabla un <b>perro</b> llamado <b>Toby</b> que tiene <b>1 año</b>.', respuesta:"INSERT INTO mascotas (nombre, animal, edad) VALUES ('Toby', 'perro', 1)", pista:"<code>INSERT INTO mascotas (nombre, animal, edad) VALUES (...)</code> y los datos en el mismo orden.",
+      revisar: db => { const t = db.tablas.mascotas; if (!t) return '¡La tabla mascotas desapareció! 😅'; const r = filaDe(db, 'toby'); if (!r) return 'Todavía no veo a Toby en la tabla.'; if (norm(r.animal) !== 'perro' || +r.edad !== 1) return 'Toby está, pero revisa que sea perro y que tenga 1 año.'; if (t.rows.length !== 9) return 'La tabla debería tener 9 mascotas: las 8 que había y Toby.'; return true; },
+      exp:'El id se puso solo: en las bases de datos reales también pasa, si la columna id es automática.'},
+    {tipo:'sql', p:'¿<b>Cuántos perros</b> hay? Cuéntalos con SQL.', esperado:"SELECT COUNT(*) FROM mascotas WHERE animal = 'perro'", pista:"<code>SELECT COUNT(*) FROM ...</code> y un <code>WHERE</code> para quedarte con los perros.", exp:'COUNT(*) cuenta las filas que quedaron después del WHERE.'}
+  ],
+  dificil: [
+    {tipo:'fichas', p:'Ordena las fichas para mostrar el nombre de las mascotas <b>blancas</b>, de la <b>más vieja a la más joven</b>.', fichas:['SELECT nombre',"FROM mascotas","WHERE color = 'blanco'",'ORDER BY edad DESC'], exp:'El orden siempre es: SELECT → FROM → WHERE → ORDER BY.'},
+    {tipo:'sql', p:'Muestra el nombre de cada mascota junto al <b>nombre de su dueño</b>.', esperado:'SELECT mascotas.nombre, duenos.nombre FROM mascotas JOIN duenos ON mascotas.dueno_id = duenos.id', pista:'<code>... FROM mascotas JOIN duenos ON mascotas.dueno_id = duenos.id</code>. Como las dos tablas tienen «nombre», escribe <code>mascotas.nombre</code> y <code>duenos.nombre</code>.', exp:'JOIN junta las filas cuyo dueno_id es igual al id del dueño. Copito no sale porque no tiene dueño.'},
+    {tipo:'sql', p:'¿Cuántas mascotas hay de <b>cada animal</b>? Muestra el animal y la cantidad.', esperado:'SELECT animal, COUNT(*) FROM mascotas GROUP BY animal', pista:'<code>SELECT animal, COUNT(*) FROM mascotas GROUP BY animal</code>... ¡casi te lo di! 😉', exp:'GROUP BY hace un montón por cada animal, y COUNT cuenta cada montón.'},
+    {tipo:'cambio', p:'Michi cumplió años: cambia su edad a <b>6</b>. ¡Solo la de Michi!', respuesta:"UPDATE mascotas SET edad = 6 WHERE nombre = 'Michi'", pista:"<code>UPDATE mascotas SET edad = ... WHERE nombre = ...</code>",
+      revisar: db => { const m = filaDe(db, 'michi'); if (!m) return 'No encuentro a Michi 😿'; if (+m.edad !== 6) return 'Michi todavía no tiene 6 años.'; const orig = tablasIniciales().mascotas.rows; const otros = db.tablas.mascotas.rows.filter(r => r !== m); if (otros.length !== 7 || otros.some(r => { const o = orig.find(x => x.id === r.id); return !o || +o.edad !== +r.edad; })) return '¡Cuidado! También cambiaste otras mascotas. ¿Olvidaste el WHERE?'; return true; },
+      exp:'Sin el WHERE, todas las mascotas habrían quedado con 6 años.'},
+    {tipo:'fichas', p:'Ana le pasa 10 monedas a Luis. Ordena los pasos para que <b>no se pierda ninguna moneda</b> aunque algo falle a la mitad.', fichas:['BEGIN;',"UPDATE cuentas SET monedas = monedas - 10 WHERE nombre = 'Ana';","UPDATE cuentas SET monedas = monedas + 10 WHERE nombre = 'Luis';",'COMMIT;'], acepta:[[0,2,1,3]], exp:'BEGIN abre la transacción y COMMIT la guarda. Si algo falla en el medio, se hace ROLLBACK y nadie pierde monedas.'},
+    {tipo:'cambio', p:'Borra a las mascotas que tienen <b>más de 8 años</b>.', respuesta:'DELETE FROM mascotas WHERE edad > 8', pista:'<code>DELETE FROM mascotas WHERE ...</code>',
+      revisar: db => { const t = db.tablas.mascotas; if (!t) return 'Borraste la tabla completa 😮'; if (filaDe(db, 'pepe')) return 'Pepe, el loro de 10 años, sigue ahí.'; if (t.rows.length !== 7) return '¡Ups! Borraste más mascotas de la cuenta. Solo Pepe tiene más de 8 años.'; return true; },
+      exp:'Solo Pepe tenía más de 8 años. Siempre conviene probar primero con SELECT y el mismo WHERE, para ver qué se va a borrar.'},
+    {tipo:'sql', p:'Muestra el nombre de los <b>dueños</b> que viven en una ciudad que <b>empieza con «L»</b>.', esperado:"SELECT nombre FROM duenos WHERE ciudad LIKE 'L%'", pista:"La tabla es <code>duenos</code>. Usa <code>LIKE 'L%'</code>: el % significa «cualquier cosa después».", exp:'LIKE con % sirve para buscar textos que empiezan, terminan o contienen algo.'}
+  ]
+};
+
+(function(){
+  const cont = $('#ejercicio'), anuncio = $('#ejAnuncio');
+  let nivel = 'facil', idx = 0, estrellas = 0, lista = [], vioRespuesta = false, resuelto = false;
+  const mezclar = a => { a = [...a]; for (let k = a.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const nv = $('#nivelesEj');
+  Object.entries(NIVELES).forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n.nombre; b.dataset.nivel = k; b.onclick = () => empezar(k); nv.appendChild(b); });
+
+  function empezar(k){
+    nivel = k; idx = 0; estrellas = 0; lista = EJ[k];
+    [...nv.children].forEach(b => { const on = b.dataset.nivel === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    pintar();
+  }
+  function firma(r, orden){
+    const f = r.rows.map(x => JSON.stringify(x.map(v => v == null ? null : typeof v === 'number' ? v : (isNaN(v) ? norm(v) : +v))));
+    return orden ? f : f.sort();
+  }
+  function feedback(clase, html){
+    let f = cont.querySelector('.ej-feedback');
+    if (!f){ f = document.createElement('div'); cont.querySelector('.ej-zona').after(f); }
+    f.className = 'ej-feedback ' + clase; f.innerHTML = html;
+    anuncio.textContent = f.textContent;
+  }
+  function ganar(e, extra){
+    resuelto = true;
+    if (!vioRespuesta) estrellas++;
+    cont.querySelector('.ej-top span').textContent = `⭐ ${estrellas}`;
+    feedback('bien', `<b>${vioRespuesta ? '👍 ¡Así es!' : '🎉 ¡Muy bien! +1 ⭐'}</b><p>${e.exp}</p>${extra || ''}`);
+    botones(true);
+  }
+  function botones(fin){
+    const b = cont.querySelector('.ej-botones');
+    const e = lista[idx];
+    if (fin){ b.innerHTML = `<button class="ej-boton" type="button" id="ejSig">${idx + 1 < lista.length ? 'Siguiente ➡️' : 'Ver mis estrellas ⭐'}</button>`; $('#ejSig').onclick = () => { idx++; pintar(); }; $('#ejSig').focus(); return; }
+    b.innerHTML = (e.tipo === 'elige' ? '' : '<button class="ej-boton" type="button" id="ejRev">✅ Revisar</button>')
+      + (e.pista ? '<button class="ej-boton sec" type="button" id="ejPista">💡 Pista</button>' : '')
+      + (e.tipo === 'fichas' ? '<button class="ej-boton sec" type="button" id="ejBorrar">↩️ Volver a empezar</button>' : '')
+      + (e.tipo === 'elige' ? '' : '<button class="ej-boton sec" type="button" id="ejVer">🙈 Ver la respuesta</button>');
+    if ($('#ejRev')) $('#ejRev').onclick = revisar;
+    if ($('#ejPista')) $('#ejPista').onclick = () => feedback('info', `💡 ${e.pista}`);
+    if ($('#ejVer')) $('#ejVer').onclick = () => {
+      vioRespuesta = true;
+      const r = e.tipo === 'fichas' ? e.fichas.join('\n') : (e.esperado || e.respuesta) + ';';
+      feedback('info', '<b>La respuesta es:</b><code class="term"></code><p>Escríbela tú para seguir (esta no da estrella).</p>');
+      cont.querySelector('.ej-feedback code').textContent = r;
+    };
+  }
+  function pintar(){
+    if (idx >= lista.length) return final();
+    const e = lista[idx];
+    vioRespuesta = false; resuelto = false;
+    cont.innerHTML = `<div class="ej-top"><b>${NIVELES[nivel].nombre} · ${idx + 1} de ${lista.length}</b><span>⭐ ${estrellas}</span></div>
+      <p class="ej-pregunta">${e.p}</p><p class="ej-ayuda">${NIVELES[nivel].ayuda}</p><div class="ej-zona"></div><div class="ej-botones"></div>`;
+    const z = cont.querySelector('.ej-zona');
+    if (e.tipo === 'elige'){
+      z.innerHTML = '<div class="ej-ops"></div>';
+      const correcta = e.ops[0];
+      mezclar(e.ops).forEach(o => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ej-op' + (e.texto ? ' texto' : ''); b.textContent = o;
+        b.onclick = () => {
+          if (resuelto) return;
+          if (o === correcta){ b.classList.add('bien'); z.querySelectorAll('.ej-op').forEach(x => x.disabled = true); ganar(e); }
+          else { b.classList.add('mal'); b.disabled = true; vioRespuesta = true; feedback('mal', '<b>Mmm, esa no es 🤔</b><p>Prueba con otra.</p>'); }
+        };
+        z.firstChild.appendChild(b);
+      });
+    } else if (e.tipo === 'fichas'){
+      z.innerHTML = '<ol class="ej-elegidos" data-vacio="Toca las fichas en orden 👇"></ol><div class="ej-fichas"></div>';
+      const ol = z.querySelector('ol'), fs = z.querySelector('.ej-fichas');
+      const indices = mezclar(e.fichas.map((_, k) => k));
+      const crearFicha = k => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ficha'; b.textContent = e.fichas[k]; b.dataset.k = k;
+        b.onclick = () => {
+          if (resuelto) return;
+          if (b.parentElement === fs){ const li = document.createElement('li'); li.appendChild(b); ol.appendChild(li); }
+          else { const li = b.parentElement; fs.appendChild(b); li.remove(); }
+        };
+        return b;
+      };
+      indices.forEach(k => fs.appendChild(crearFicha(k)));
+      botones(false);
+      $('#ejBorrar').onclick = () => { ol.querySelectorAll('.ficha').forEach(b => fs.appendChild(b)); ol.innerHTML = ''; };
+      return;
+    } else {
+      z.innerHTML = '<label class="ej-terminal"><span>sql&gt;</span><input type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Escribe tu orden de SQL" placeholder="Escribe aquí tu orden..."></label>'
+        + '<details class="ver-tablas"><summary>👀 Ver las tablas</summary>' + tablasBD(nuevaBD()) + '</details>';
+      const inp = z.querySelector('input');
+      inp.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); if (resuelto) $('#ejSig') && $('#ejSig').click(); else revisar(); } });
+      setTimeout(() => inp.focus({preventScroll:true}), 0);
+    }
+    botones(false);
+  }
+  function revisar(){
+    const e = lista[idx];
+    if (e.tipo === 'fichas'){
+      const orden = [...cont.querySelectorAll('.ej-elegidos .ficha')].map(b => +b.dataset.k);
+      if (orden.length < e.fichas.length) return feedback('mal', '<b>Faltan fichas</b><p>Usa todas las fichas antes de revisar.</p>');
+      const validas = [e.fichas.map((_, k) => k), ...(e.acepta || [])];
+      if (validas.some(v => v.join() === orden.join())) ganar(e);
+      else feedback('mal', '<b>Casi... el orden no es ese 🤔</b><p>Toca una ficha de arriba para devolverla y prueba otra vez.</p>');
+      return;
+    }
+    const sql = cont.querySelector('.ej-terminal input').value;
+    const db = nuevaBD();
+    let r;
+    try { r = correrSQL(db, sql); }
+    catch(err){
+      if (!(err instanceof ErrorSQL)){ console.error(err); err = E('Algo salió raro con esa orden 🤔'); }
+      return feedback('mal', `<b>🙈 SQL no entendió</b><p>${esc(err.message)}</p>`);
+    }
+    if (e.tipo === 'cambio'){
+      const ok = e.revisar(db);
+      if (ok === true) ganar(e, '<p>Así quedó la tabla:</p>' + tablasBD({tablas:{m:db.tablas.mascotas}}));
+      else feedback('mal', `<b>Todavía no 🤔</b><p>${esc(ok)}</p>`);
+      return;
+    }
+    if (!r.cols) return feedback('mal', '<b>Ojo 👀</b><p>Esta vez solo hay que <b>mirar</b> los datos: usa SELECT. (No te preocupes, las tablas de los ejercicios vuelven a estar como al principio en cada intento).</p>');
+    const esp = correrSQL(nuevaBD(), e.esperado);
+    const mio = tablaHTML(r.cols, r.rows);
+    if (r.cols.length !== esp.cols.length)
+      return feedback('mal', `<b>Casi 🤏</b><p>Tu resultado tiene ${r.cols.length} columna${r.cols.length === 1 ? '' : 's'}, pero la respuesta tiene ${esp.cols.length}. Revisa qué escribiste después de SELECT.</p>${mio}`);
+    const a = firma(r, e.orden), b = firma(esp, e.orden);
+    if (a.join('|') === b.join('|')) return ganar(e, '<p>Tu resultado:</p>' + mio);
+    if (e.orden && firma(r).join('|') === firma(esp).join('|'))
+      return feedback('mal', `<b>¡Casi! 🤏</b><p>Están todas las filas, pero en otro orden. ¿Usaste ORDER BY?</p>${mio}`);
+    feedback('mal', `<b>Ese no es el resultado que buscamos 🤔</b><p>Mira lo que te salió y compáralo con la pregunta. Debería salir ${esp.rows.length} fila${esp.rows.length === 1 ? '' : 's'}.</p>${mio}`);
+  }
+  function final(){
+    const total = lista.length, ratio = estrellas / total;
+    const [emoji, msg] = ratio === 1 ? ['🏆', '¡Perfecto! Eres un genio de las bases de datos.'] : ratio >= .7 ? ['🌟', '¡Muy bien! Ya sabes un montón.'] : ratio >= .4 ? ['💪', '¡Vas bien! Practica un poco más y lo dominarás.'] : ['🌱', 'Todos empezamos así. ¡Vuelve a intentarlo!'];
+    const otros = Object.entries(NIVELES).filter(([k]) => k !== nivel).map(([k, n]) => `<button class="ej-boton sec" type="button" data-ir="${k}">Probar ${n.nombre}</button>`).join('');
+    cont.innerHTML = `<div class="ej-final"><div class="big">${emoji}</div><p><b>${estrellas} de ${total} ⭐</b></p><p>${msg}</p><div class="ej-botones"><button class="ej-boton" type="button" data-ir="${nivel}">🔁 Jugar otra vez</button>${otros}</div></div>`;
+    cont.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => empezar(b.dataset.ir));
+    anuncio.textContent = `Terminaste: ${estrellas} de ${total} estrellas. ${msg}`;
+  }
+  empezar('facil');
+})();
+</script>
+</body>
+</html>
